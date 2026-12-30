@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Archivo fotogr&aacute;fico &middot; Espacios P&uacute;blicos
+  </title>
+    <link href="assets/css/style.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet"/>
+  <style>
+   :root{
+    --verde:#176b3a;
+    --verde2:#eaf4ed;
+    --tinta:#243329}
+    body{
+    background:#f5f7f5;
+    color:var(--tinta);
+    font-family:Arial,sans-serif}
+    .ep-wrap{
+    max-width:1180px;
+    margin:35px auto;
+    padding:0 20px}
+    .ep-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    flex-wrap:wrap}
+    .ep-head h1{
+    margin:0;
+    color:var(--verde)}
+    .ep-sub{
+    color:#64736a;
+    margin:8px 0 24px}
+    .ep-actions{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap}
+    .ep-btn{
+    border:0;
+    border-radius:7px;
+    background:var(--verde);
+    color:white;
+    padding:11px 16px;
+    cursor:pointer;
+    font-weight:600}
+    .ep-btn.alt{
+    background:#e6eee8;
+    color:#205b37}
+    .ep-btn.danger{
+    background:#a93636}
+    .ep-btn:disabled{
+    opacity:.5}
+    .ep-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(245px,1fr));
+    gap:18px}
+    .album{
+    background:white;
+    border:1px solid #e0e8e2;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 3px 12px #102c1710}
+    .album-cover{
+    height:155px;
+    background:#e6eee8;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#64806c;
+    font-size:48px;
+    overflow:hidden}
+    .album-cover img{
+    width:100%;
+    height:100%;
+    object-fit:cover}
+    .album-body{
+    padding:16px}
+    .album-body h3{
+    margin:0 0 7px;
+    color:#245c39}
+    .muted{
+    color:#718078;
+    font-size:13px}
+    .album-body p{
+    min-height:38px}
+    .album-actions{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap}
+    .album-actions button{
+    font-size:13px;
+    padding:8px 10px}
+    .empty{
+    padding:45px 20px;
+    text-align:center;
+    background:white;
+    border:1px dashed #cbd8ce;
+    border-radius:12px;
+    color:#68776d}
+    .modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:#10201699;
+    z-index:1000;
+    align-items:center;
+    justify-content:center;
+    padding:16px}
+    .modal-box{
+    background:white;
+    border-radius:12px;
+    padding:24px;
+    width:min(680px,100%);
+    max-height:90vh;
+    overflow:auto}
+    .modal-box h2{
+    margin-top:0;
+    color:var(--verde)}
+    .form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:13px}
+    .field{
+    display:flex;
+    flex-direction:column;
+    gap:6px}
+    .field.full{
+    grid-column:1/-1}
+    .field input,.field textarea{
+    border:1px solid #cbd7ce;
+    border-radius:6px;
+    padding:10px;
+    font:inherit}
+    .field textarea{
+    min-height:90px}
+    .modal-actions{
+    display:flex;
+    justify-content:flex-end;
+    gap:9px;
+    margin-top:18px}
+    .gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+    gap:12px}
+    .gallery figure{
+    margin:0}
+    .gallery img{
+    width:100%;
+    height:145px;
+    object-fit:cover;
+    border-radius:8px}
+    .gallery figcaption{
+    font-size:12px;
+    color:#627166;
+    overflow-wrap:anywhere}
+    .topnav{
+    background:white;
+    padding:12px 20px;
+    box-shadow:0 2px 8px #0001}
+    .topnav a{
+    color:var(--verde);
+    font-weight:bold;
+    text-decoration:none}
+    @media(max-width:600px){
+    .form-grid{
+    grid-template-columns:1fr}
+    .field.full{
+    grid-column:auto}
+    }
+  </style>
+ </head>
+ <body>
+ 
+       <!-- Navbar Start -->
+    <div class="container-fluid position-relative nav-bar p-0 width: 100%">
+	
+        <div class="container-lg position-relative p-0 px-lg-3" style="z-index: 9;">
+		
+            <nav class="navbar navbar-expand-lg bg-light navbar-light shadow-lg py-3 py-lg-0 pl-3 pl-lg-5">
+			
+                <a href="index.html" class="navbar-brand">
+                   
+                <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+				
+                    <span class="navbar-toggler-icon"></span>
+					
+                </button>
+				 <a href="index.html"><img class="w-100" src="assets/img/Logo.png" alt="Image"></a>
+                <div class="collapse navbar-collapse justify-content-between px-3" id="navbarCollapse">
+                    <div class="navbar-nav ml-auto py-0">
+                       
+                        <a href="monitoreoPalmeras.html" class="nav-item nav-link ">Sistema de Monitoreo de Palmeras</a>
+						 <a href="gestionVivero.html" class="nav-item nav-link ">Gestion de Vivero</a>
+						  <a href="jardineria.html" class="nav-item nav-link">Jardineria</a>
+                        <a href="archivoFotografico.html" class="nav-item nav-link">Archivo multimedia</a>
+
+                        
+                       
+                        <a href="resumenPalmeras.html" class="nav-item nav-link">Resumen de palmeras</a>
+                        <a href="documentos.html" class="nav-item nav-link">Biblioteca documental</a>
+                        <a href="solicitudesReclamos.html" class="nav-item nav-link">Solicitudes / Reclamos</a>
+                       
+                    </div>
+                </div>
+            </nav>
+        </div>
+		
+    </div>
+    <!-- Navbar End -->
+
+</br>
+</br>
+
+  <main class="ep-wrap">
+   <div class="ep-head">
+    <div>
+     <h1>
+      Archivo fotogr&aacute;fico
+     </h1>
+     <p class="ep-sub">
+      &Aacute;lbumes de fotograf&iacute;as de los trabajos realizados por la Divisi&oacute;n de Espacios P&uacute;blicos.
+     </p>
+    </div>
+<div class="ep-actions">
+    <button class="ep-btn" hidden id="nuevoAlbum">
+        ＋ Crear álbum
+    </button>
+
+    <button class="ep-btn alt" id="ingresar">
+        Acceso administrador
+    </button>
+</div>
+   </div>
+   <div aria-live="polite" class="muted" id="estado">
+   </div>
+   <section class="ep-grid" id="albumes">
+   </section>
+  </main>
+  <div class="modal" id="modalAlbum">
+   <div class="modal-box">
+    <h2 id="modalTitulo">
+     Nuevo &aacute;lbum
+    </h2>
+    <form id="formAlbum">
+     <div class="form-grid">
+      <label class="field full">
+       Nombre del &aacute;lbum *
+       <input id="nombre" maxlength="180" placeholder="Ej. Aplicaci&oacute;n de atracticida &ndash; Aigu&aacute;" required=""/>
+      </label>
+      <label class="field">
+       Fecha
+       <input id="fecha" type="date"/>
+      </label>
+      <label class="field full">
+       Descripci&oacute;n
+       <textarea id="descripcion" placeholder="Detalles del trabajo o actividad..."></textarea>
+      </label>
+     </div>
+     <div class="modal-actions">
+      <button class="ep-btn alt" data-cerrar="modalAlbum" type="button">
+       Cancelar
+      </button>
+      <button class="ep-btn">
+       Guardar &aacute;lbum
+      </button>
+     </div>
+    </form>
+   </div>
+  </div>
+  <div class="modal" id="modalFotos">
+   <div class="modal-box">
+    <h2 id="fotosTitulo">
+     Archivos multimedia
+    </h2>
+    <form id="formFotos">
+     <label class="field">
+      Agregar im&aacute;genes o videos (JPG, PNG, WEBP, MP4, WEBM o MOV; m&aacute;ximo 50 MB por archivo y 10 por carga)
+      <input accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime" id="fotos" multiple="" required="" type="file"/>
+     </label>
+     <div class="modal-actions">
+      <button class="ep-btn alt" data-cerrar="modalFotos" type="button">
+       Cerrar
+      </button>
+      <button class="ep-btn">
+       Cargar fotos
+      </button>
+     </div>
+    </form>
+    <hr/>
+    <div class="gallery" id="galeria">
+    </div>
+   </div>
+  </div>
+  <div class="modal" id="modalLogin">
+   <div class="modal-box" style="max-width:400px">
+    <h2>
+     Ingreso
+    </h2>
+    <form id="formLogin">
+     <label class="field">
+      Usuario
+      <input id="usuario" required=""/>
+     </label>
+     <label class="field">
+      Contrase&ntilde;a
+      <input id="clave" required="" type="password"/>
+     </label>
+     <p class="muted" id="loginMsg">
+     </p>
+     <div class="modal-actions">
+      <button class="ep-btn alt" data-cerrar="modalLogin" type="button">
+       Cancelar
+      </button>
+      <button class="ep-btn">
+       Ingresar
+      </button>
+     </div>
+    </form>
+   </div>
+  </div>
+  <script>
+   const $=id=>document.getElementById(id);let albumActual=null,albumEditando=null,albumes=[],esAdmin=false;const token=()=>localStorage.getItem('token');const headers=(auth=false)=>auth?{Authorization:'Bearer '+token()}:{};
+async function api(url,opt={}){const h={...headers(!!opt.auth),...(opt.headers||{})};if(opt.body&&!(opt.body instanceof FormData))h['Content-Type']='application/json';const r=await fetch(url,{...opt,headers:h});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||'Error de conexión');return d}
+function fecha(v){return v?new Date(v+'T12:00:00').toLocaleDateString('es-UY'):'Sin fecha'}function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function abrir(id){$(id).style.display='flex'}function cerrar(id){$(id).style.display='none'}document.querySelectorAll('[data-cerrar]').forEach(b=>b.onclick=()=>cerrar(b.dataset.cerrar));document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.style.display='none'}));window.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal').forEach(m=>m.style.display='none')});
+async function verificarAdmin(){esAdmin=false;if(token()){try{const d=await api('/auth/me',{auth:true});esAdmin=d.usuario?.rol==='superadmin'}catch{localStorage.removeItem('token')}}$('nuevoAlbum').hidden=!esAdmin;$('ingresar').textContent=esAdmin?'Cerrar sesión':'Acceso administrador'}
+async function cargar(){try{await verificarAdmin();albumes=await api('/archivo/albumes');$('albumes').innerHTML=albumes.length?albumes.map(a=>`<article class="album"><div class="album-cover">▧</div><div class="album-body"><h3>${esc(a.nombre)}</h3><div class="muted">${fecha(a.fecha)} · ${a.cantidad_fotos} archivos</div><p>${esc(a.descripcion||'Sin descripción')}</p><div class="album-actions"><button class="ep-btn" data-ver="${a.id}">Abrir álbum</button>${esAdmin?`<button class="ep-btn alt" data-editar="${a.id}">Editar</button><button class="ep-btn danger" data-borrar="${a.id}">Eliminar</button>`:''}</div></div></article>`).join(''):'<div class="empty">Todavía no hay álbumes. Creá el primero para comenzar a organizar las fotografías.</div>';
+for(const a of albumes){const card=document.querySelector(`[data-ver="${a.id}"]`)?.closest('.album');if(card&&a.id){try{const d=await api('/archivo/albumes/'+a.id);if(d.fotografias?.[0]&&d.fotografias[0].mime_type?.startsWith('image/'))card.querySelector('.album-cover').innerHTML=`<img src="${esc(d.fotografias[0].url)}" alt="">`}catch{}}}
+$('estado').textContent=`${albumes.length} álbumes`;document.querySelectorAll('[data-ver]').forEach(b=>b.onclick=()=>verAlbum(+b.dataset.ver));document.querySelectorAll('[data-editar]').forEach(b=>b.onclick=()=>editar(+b.dataset.editar));document.querySelectorAll('[data-borrar]').forEach(b=>b.onclick=()=>borrar(+b.dataset.borrar));$('ingresar').textContent=esAdmin?'Cerrar sesión':'Acceso administrador';}catch(e){$('estado').textContent=e.message}}
+$('ingresar').onclick=async()=>{if(esAdmin){try{await fetch('/logout',{method:'POST'})}catch{}localStorage.removeItem('token');localStorage.removeItem('rol');cargar()}else location.href='acceso.html'};$('formLogin').onsubmit=async e=>{e.preventDefault();try{const d=await api('/login',{method:'POST',body:JSON.stringify({username:$('usuario').value,password:$('clave').value})});localStorage.setItem('token',d.token);localStorage.setItem('rol',d.usuario?.rol||'');cerrar('modalLogin');cargar()}catch(err){$('loginMsg').textContent=err.message}};
+$('nuevoAlbum').onclick=()=>{if(!esAdmin)return location.href='acceso.html';albumEditando=null;$('formAlbum').reset();$('modalTitulo').textContent='Nuevo álbum';abrir('modalAlbum')};function editar(id){if(!token())return abrir('modalLogin');const a=albumes.find(x=>x.id===id);albumEditando=id;$('nombre').value=a.nombre;$('fecha').value=a.fecha||'';$('descripcion').value=a.descripcion||'';$('modalTitulo').textContent='Editar álbum';abrir('modalAlbum')}
+$('formAlbum').onsubmit=async e=>{e.preventDefault();try{const body=JSON.stringify({nombre:$('nombre').value,fecha:$('fecha').value,descripcion:$('descripcion').value});await api(albumEditando?'/archivo/albumes/'+albumEditando:'/archivo/albumes',{method:albumEditando?'PUT':'POST',auth:true,body});cerrar('modalAlbum');await cargar()}catch(err){alert(err.message)}};
+async function borrar(id){if(!confirm('¿Eliminar este álbum y todas sus fotografías?'))return;try{await api('/archivo/albumes/'+id,{method:'DELETE',auth:true});cargar()}catch(e){alert(e.message)}}
+async function verAlbum(id){try{albumActual=id;const a=await api('/archivo/albumes/'+id);$('fotosTitulo').textContent=a.nombre+' · '+(a.fotografias||[]).length+' archivos multimedia';$('formFotos').style.display=esAdmin?'block':'none';$('galeria').innerHTML=(a.fotografias||[]).map(f=>`<figure>${f.mime_type?.startsWith('video/')?`<video src="${esc(f.url)}" controls preload="metadata" style="width:100%;height:145px;object-fit:cover;border-radius:8px"></video>`:`<a href="${esc(f.url)}" target="_blank" rel="noopener"><img src="${esc(f.url)}" loading="lazy" alt=""></a>`}<figcaption>${esc(f.nombre_original)} ${esAdmin?`<button class="ep-btn danger" style="padding:4px 7px" data-quitar="${f.id}">Quitar</button>`:''}</figcaption></figure>`).join('')||'<p class="muted">Este álbum todavía no tiene fotografías.</p>';document.querySelectorAll('[data-quitar]').forEach(b=>b.onclick=async()=>{if(confirm('¿Quitar esta fotografía?')){await api('/archivo/fotografias/'+b.dataset.quitar,{method:'DELETE',auth:true});verAlbum(id)}});abrir('modalFotos')}catch(e){alert(e.message)}}
+$('formFotos').onsubmit=async e=>{e.preventDefault();const fs=$('fotos').files;if(!fs.length)return;const fd=new FormData();Array.from(fs).forEach(f=>fd.append('fotografias',f));try{await api('/archivo/albumes/'+albumActual+'/fotografias',{method:'POST',auth:true,body:fd});$('fotos').value='';await verAlbum(albumActual);await cargar()}catch(err){alert(err.message)}};cargar();
+  </script>
+  
+    <!-- Footer Start -->
+    <div class="container-fluid bg-dark text-white-50 py-5 px-sm-3 px-lg-5" style="margin-top: 40px;">
+	 <!-- Pie de página -->
+    <footer  id="contacto">
+        <section class="footer-content">
+            
+
+            <!-- Información de contacto -->
+            <div class="footer-contacto">
+                <h3>Contacto</h3>
+                <div class="contact-columns">
+                    <div class="contact-item">
+    <span>📍</span> <strong>Dirección:</strong> 
+    
+</div>
+
+                    <div class="contact-item">
+                        <span>📞</span> <strong>Teléfono:</strong> 
+                    </div>
+                    <div class="contact-item">
+                        <span>📧</span> <strong>Email:</strong> e
+                    </div>
+                    <div class="contact-item">
+                        <span>🕒</span> <strong>Horario:</strong> 
+                    </div>
+                </div>
+            </div>
+	 <div class="footer-social">
+               
+            </div>
+    </div>
+    
+    <!-- Footer End -->
+ <script src="assets/js/demo-readonly.js"></script>
+</body>
+</html>

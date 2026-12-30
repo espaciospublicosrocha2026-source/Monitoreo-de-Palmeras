@@ -1,0 +1,985 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Biblioteca documental · Espacios Públicos</title>
+
+    <style>
+        /* ========================================
+           VARIABLES Y CONFIGURACIÓN GENERAL
+        ======================================== */
+
+        :root {
+            --green: #176b3a;
+            --pale: #eaf4ed;
+            --ink: #243329;
+            --muted: #68776d;
+            --line: #e0e8e2;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f5f7f5;
+            color: var(--ink);
+            font: 16px Arial, sans-serif;
+        }
+
+        /* ========================================
+           BARRA SUPERIOR
+        ======================================== */
+
+        .top {
+            background: white;
+            padding: 14px max(20px, calc((100% - 1160px) / 2));
+            box-shadow: 0 2px 8px #0001;
+
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .top a {
+            color: var(--green);
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        /* ========================================
+           CONTENEDOR PRINCIPAL
+        ======================================== */
+
+        .wrap {
+            max-width: 1160px;
+            margin: 34px auto;
+            padding: 0 20px;
+        }
+
+        .head {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .head h1 {
+            margin: 0;
+            color: var(--green);
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        /* ========================================
+           BOTONES
+        ======================================== */
+
+        .actions {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: 0;
+            border-radius: 7px;
+            background: var(--green);
+            color: white;
+            padding: 11px 16px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn.alt {
+            background: var(--pale);
+            color: #205b37;
+        }
+
+        .btn.danger {
+            background: #a93636;
+        }
+
+        /* ========================================
+           GRILLA DE DOCUMENTOS
+        ======================================== */
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fill,
+                minmax(270px, 1fr)
+            );
+            gap: 16px;
+            margin-top: 22px;
+        }
+
+        .item {
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: 0 3px 12px #102c1710;
+        }
+
+        .item h3 {
+            color: var(--green);
+            margin: 0 0 8px;
+        }
+
+        .meta {
+            font-size: 13px;
+            color: #718078;
+        }
+
+        .item p {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        /* ========================================
+           ARCHIVOS ADJUNTOS
+        ======================================== */
+
+        .files {
+            display: grid;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .file {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 9px;
+            background: #f3f7f3;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .file a {
+            color: var(--green);
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        /* ========================================
+           VENTANAS MODALES
+        ======================================== */
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #10201699;
+            z-index: 10;
+
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .box {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            width: min(650px, 100%);
+            max-height: 92vh;
+            overflow: auto;
+        }
+
+        .box h2 {
+            margin-top: 0;
+            color: var(--green);
+        }
+
+        /* ========================================
+           FORMULARIOS
+        ======================================== */
+
+        form {
+            display: grid;
+            gap: 12px;
+        }
+
+        .field {
+            display: grid;
+            gap: 6px;
+            font-weight: 600;
+        }
+
+        .field input,
+        .field textarea,
+        .field select {
+            padding: 10px;
+            border: 1px solid #cbd7ce;
+            border-radius: 6px;
+            font: inherit;
+        }
+
+        .field textarea {
+            min-height: 90px;
+        }
+
+        .row {
+            display: flex;
+            gap: 9px;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+        }
+
+        /* ========================================
+           ESTADO SIN DOCUMENTOS
+        ======================================== */
+
+        .empty {
+            padding: 42px;
+            text-align: center;
+            background: white;
+            border: 1px dashed #cbd8ce;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        /* ========================================
+           DISEÑO RESPONSIVE
+        ======================================== */
+
+        @media (max-width: 600px) {
+            .wrap {
+                margin: 22px auto;
+            }
+
+            .head {
+                align-items: flex-start;
+            }
+        }
+    </style>
+	   <link href="assets/css/style.css" rel="stylesheet">
+</head>
+
+<body>
+       <!-- Navbar Start -->
+    <div class="container-fluid position-relative nav-bar p-0 width: 100%">
+	
+        <div class="container-lg position-relative p-0 px-lg-3" style="z-index: 9;">
+		
+            <nav class="navbar navbar-expand-lg bg-light navbar-light shadow-lg py-3 py-lg-0 pl-3 pl-lg-5">
+			
+                <a href="index.html" class="navbar-brand">
+                   
+                <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+				
+                    <span class="navbar-toggler-icon"></span>
+					
+                </button>
+				 <a href="index.html"><img class="w-100" src="assets/img/Logo.png" alt="Image"></a>
+                <div class="collapse navbar-collapse justify-content-between px-3" id="navbarCollapse">
+                    <div class="navbar-nav ml-auto py-0">
+                       
+                        <a href="monitoreoPalmeras.html" class="nav-item nav-link ">Sistema de Monitoreo de Palmeras</a>
+						 <a href="gestionVivero.html" class="nav-item nav-link ">Gestion de Vivero</a>
+						  <a href="jardineria.html" class="nav-item nav-link">Jardineria</a>
+                        <a href="archivoFotografico.html" class="nav-item nav-link">Archivo multimedia</a>
+
+                        
+                       
+                        <a href="resumenPalmeras.html" class="nav-item nav-link">Resumen de palmeras</a>
+                        <a href="documentos.html" class="nav-item nav-link">Biblioteca documental</a>
+                        <a href="solicitudesReclamos.html" class="nav-item nav-link">Solicitudes / Reclamos</a>
+                     
+                    </div>
+                </div>
+            </nav>
+        </div>
+		
+    </div>
+    <!-- Navbar End -->
+
+</br>
+</br>
+
+
+
+    <!-- ========================================
+         CONTENIDO PRINCIPAL
+    ======================================== -->
+
+    <main class="wrap">
+
+        <div class="head">
+
+            <div>
+                <h1>Biblioteca documental</h1>
+
+                <p class="muted">
+                    Documentos públicos e institucionales autorizados
+                    para consulta. Los documentos internos solo están
+                    disponibles para usuarios habilitados.
+                </p>
+            </div>
+
+            <div class="actions">
+                <button class="btn" id="nuevo" hidden>
+                    ＋ Nuevo documento
+                </button>
+            </div>
+
+        </div>
+
+        <p id="estado" class="muted" aria-live="polite"></p>
+
+        <section id="lista" class="grid"></section>
+
+    </main>
+
+
+    <!-- ========================================
+         MODAL: NUEVO DOCUMENTO
+    ======================================== -->
+
+    <div class="modal" id="modal">
+
+        <div class="box">
+
+            <h2>Nuevo documento</h2>
+
+            <form id="form">
+
+                <label class="field">
+                    Título *
+
+                    <input
+                        id="titulo"
+                        maxlength="200"
+                        required
+                    >
+                </label>
+
+                <label class="field">
+                    Fecha *
+
+                    <input
+                        id="fecha"
+                        type="date"
+                        required
+                    >
+                </label>
+
+                <label class="field">
+                    Categoría
+
+                    <select id="categoria">
+                        <option>General</option>
+                        <option>Resoluciones</option>
+                        <option>Informes</option>
+                        <option>Protocolos</option>
+                        <option>Manuales</option>
+                        <option>Material técnico</option>
+                        <option>Otros</option>
+                    </select>
+                </label>
+
+                <label class="field">
+                    Descripción
+
+                    <textarea
+                        id="descripcion"
+                        maxlength="4000"
+                    ></textarea>
+                </label>
+
+                <label class="field">
+                    Visibilidad
+
+                    <select id="publico">
+                        <option value="0">
+                            Solo usuarios internos
+                        </option>
+
+                        <option value="1">
+                            Público: visible para cualquier visitante
+                        </option>
+                    </select>
+                </label>
+
+                <div class="row">
+
+                    <button
+                        type="button"
+                        class="btn alt"
+                        data-close
+                    >
+                        Cancelar
+                    </button>
+
+                    <button class="btn">
+                        Guardar ficha
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================================
+         MODAL: ADJUNTAR ARCHIVOS
+    ======================================== -->
+
+    <div class="modal" id="modalArchivos">
+
+        <div class="box">
+
+            <h2>Adjuntar archivos</h2>
+
+            <form id="formArchivos">
+
+                <label class="field">
+                    PDF, Word, Excel o PowerPoint
+                    (máx. 30 MB cada uno, 10 por carga)
+
+                    <input
+                        id="archivos"
+                        type="file"
+                        accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx"
+                        multiple
+                        required
+                    >
+                </label>
+
+                <div class="row">
+
+                    <button
+                        type="button"
+                        class="btn alt"
+                        data-close
+                    >
+                        Cancelar
+                    </button>
+
+                    <button class="btn">
+                        Cargar archivos
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================================
+         JAVASCRIPT
+    ======================================== -->
+
+    <script>
+
+        /* ========================================
+           1. VARIABLES Y CONSTANTES
+        ======================================== */
+
+        const $ = id => document.getElementById(id);
+
+        const token = () => localStorage.getItem('token');
+
+        let puedeEditar = false;
+        let docsActuales = [];
+
+
+        /* ========================================
+           2. FUNCIONES AUXILIARES
+        ======================================== */
+
+        // Escapar caracteres HTML para evitar inyección de código.
+        const esc = v => String(v ?? '').replace(
+            /[&<>"']/g,
+            c => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            }[c])
+        );
+
+
+        // Mostrar ventana modal.
+        function show(id) {
+            $(id).style.display = 'flex';
+        }
+
+
+        // Ocultar ventana modal.
+        function hide(id) {
+            $(id).style.display = 'none';
+        }
+
+
+        /* ========================================
+           3. EVENTOS DE VENTANAS MODALES
+        ======================================== */
+
+        // Cerrar mediante botones Cancelar.
+        document.querySelectorAll('[data-close]').forEach(b => {
+            b.onclick = () => {
+                hide(b.closest('.modal').id);
+            };
+        });
+
+
+        // Cerrar al hacer clic fuera del contenido.
+        document.querySelectorAll('.modal').forEach(m => {
+
+            m.addEventListener('click', e => {
+
+                if (e.target === m) {
+                    hide(m.id);
+                }
+
+            });
+
+        });
+
+
+        // Cerrar al presionar Escape.
+        window.addEventListener('keydown', e => {
+
+            if (e.key === 'Escape') {
+
+                document.querySelectorAll('.modal').forEach(m => {
+                    hide(m.id);
+                });
+
+            }
+
+        });
+
+
+        /* ========================================
+           4. COMUNICACIÓN CON LA API
+        ======================================== */
+
+        async function api(url, opt = {}) {
+
+            const h = {
+                ...(opt.headers || {})
+            };
+
+            // Agregar autorización cuando corresponda.
+            if (opt.auth && token()) {
+                h.Authorization = 'Bearer ' + token();
+            }
+
+            // Configurar JSON cuando el cuerpo no sea FormData.
+            if (opt.body && !(opt.body instanceof FormData)) {
+                h['Content-Type'] = 'application/json';
+            }
+
+            const r = await fetch(url, {
+                ...opt,
+                headers: h
+            });
+
+            const d = await r.json().catch(() => ({}));
+
+            if (!r.ok) {
+                throw Error(d.error || 'Error de conexión');
+            }
+
+            return d;
+        }
+
+
+        /* ========================================
+           5. CARGAR DOCUMENTOS
+        ======================================== */
+
+        async function cargar() {
+
+            try {
+
+                // Comprobar sesión del usuario.
+                if (token()) {
+
+                    try {
+
+                        const me = await api('/auth/me', {
+                            auth: true
+                        });
+
+                        puedeEditar = [
+                            'superadmin',
+                            'admin_operativo',
+                            'operador'
+                        ].includes(me.usuario.rol);
+
+                        $('login').hidden = true;
+                        $('panel').hidden = false;
+                        $('logout').hidden = false;
+                        $('nuevo').hidden = !puedeEditar;
+
+                        if (me.usuario.rol === 'superadmin') {
+                            $('panel').textContent =
+                                'Panel principal · Administración';
+                        }
+
+                    } catch {
+
+                        $('login').hidden = false;
+                        localStorage.removeItem('token');
+
+                    }
+
+                }
+
+
+                // Obtener documentos disponibles.
+                const docs = await api('/documentos');
+
+                docsActuales = docs;
+
+                $('estado').textContent =
+                    docs.length + ' documentos disponibles';
+
+
+                // Construir tarjetas de documentos.
+                $('lista').innerHTML = docs.map(d => `
+
+                    <article class="item">
+
+                        <h3>${esc(d.titulo)}</h3>
+
+                        <div class="meta">
+                            ${esc(d.fecha)}
+                            · ${esc(d.categoria)}
+                            · ${d.cantidad_archivos} archivos
+                            · ${d.publico ? 'Público' : 'Uso interno'}
+                        </div>
+
+                        <p>
+                            ${esc(d.descripcion || 'Sin descripción')}
+                        </p>
+
+                        <div class="files" id="files-${d.id}">
+                            Cargando adjuntos…
+                        </div>
+
+                        ${puedeEditar ? `
+
+                            <div class="actions">
+
+                                <button
+                                    class="btn alt"
+                                    data-add="${d.id}"
+                                >
+                                    Adjuntar archivos
+                                </button>
+
+                                <button
+                                    class="btn danger"
+                                    data-del="${d.id}"
+                                >
+                                    Eliminar ficha
+                                </button>
+
+                            </div>
+
+                        ` : ''}
+
+                    </article>
+
+                `).join('') || `
+
+                    <div class="empty">
+                        No hay documentos disponibles para este nivel de acceso.
+                    </div>
+
+                `;
+
+
+                /* ========================================
+                   6. CARGAR ARCHIVOS DE CADA DOCUMENTO
+                ======================================== */
+
+                for (const d of docs) {
+
+                    const files = await api(
+                        '/documentos/' + d.id + '/archivos',
+                        {
+                            auth: !!token()
+                        }
+                    ).catch(() => []);
+
+                    $('files-' + d.id).innerHTML = files.map(f => `
+
+                        <div class="file">
+
+                            <a
+                                href="/documentos/archivos/${f.id}"
+                                target="_blank"
+                                rel="noopener"
+                            >
+                                ${esc(f.nombre_original)}
+                            </a>
+
+                            <span>
+                                ${(f.tamano / 1048576).toFixed(1)} MB
+                            </span>
+
+                        </div>
+
+                    `).join('') || `
+
+                        <span class="meta">
+                            Sin archivos adjuntos
+                        </span>
+
+                    `;
+
+                }
+
+
+                /* ========================================
+                   7. EVENTOS DE LAS TARJETAS
+                ======================================== */
+
+                // Adjuntar archivos.
+                document.querySelectorAll('[data-add]').forEach(b => {
+
+                    b.onclick = () => {
+
+                        window.docActual = +b.dataset.add;
+
+                        show('modalArchivos');
+
+                    };
+
+                });
+
+
+                // Eliminar documento.
+                document.querySelectorAll('[data-del]').forEach(b => {
+
+                    b.onclick = async () => {
+
+                        if (confirm('¿Eliminar esta ficha y sus archivos?')) {
+
+                            try {
+
+                                await api('/documentos/' + b.dataset.del, {
+                                    method: 'DELETE',
+                                    auth: true
+                                });
+
+                                cargar();
+
+                            } catch (e) {
+
+                                alert(e.message);
+
+                            }
+
+                        }
+
+                    };
+
+                });
+
+
+            } catch (e) {
+
+                $('estado').textContent = e.message;
+
+            }
+
+        }
+
+
+        /* ========================================
+           8. CREAR NUEVO DOCUMENTO
+        ======================================== */
+
+        $('nuevo').onclick = () => {
+
+            if (!token()) {
+                return location.href = 'acceso.html';
+            }
+
+            $('form').reset();
+
+            show('modal');
+
+        };
+
+
+        $('form').onsubmit = async e => {
+
+            e.preventDefault();
+
+            try {
+
+                const d = await api('/documentos', {
+
+                    method: 'POST',
+
+                    auth: true,
+
+                    body: JSON.stringify({
+
+                        titulo: $('titulo').value,
+                        fecha: $('fecha').value,
+                        categoria: $('categoria').value,
+                        descripcion: $('descripcion').value,
+                        publico: $('publico').value === '1'
+
+                    })
+
+                });
+
+                hide('modal');
+
+                window.docActual = d.id;
+
+                show('modalArchivos');
+
+                await cargar();
+
+            } catch (err) {
+
+                alert(err.message);
+
+            }
+
+        };
+
+
+        /* ========================================
+           9. SUBIR ARCHIVOS
+        ======================================== */
+
+        $('formArchivos').onsubmit = async e => {
+
+            e.preventDefault();
+
+            const fd = new FormData();
+
+            [...$('archivos').files].forEach(f => {
+                fd.append('archivos', f);
+            });
+
+            try {
+
+                await api(
+                    '/documentos/' + window.docActual + '/archivos',
+                    {
+                        method: 'POST',
+                        auth: true,
+                        body: fd
+                    }
+                );
+
+                $('archivos').value = '';
+
+                hide('modalArchivos');
+
+                cargar();
+
+            } catch (err) {
+
+                alert(err.message);
+
+            }
+
+        };
+
+
+        /* ========================================
+           10. CERRAR SESIÓN
+        ======================================== */
+
+        $('logout').onclick = () => {
+
+            localStorage.removeItem('token');
+
+            location.reload();
+
+        };
+
+
+        /* ========================================
+           11. INICIALIZAR SISTEMA
+        ======================================== */
+
+        cargar();
+
+    </script>
+	
+	    <!-- Footer Start -->
+    <div class="container-fluid bg-dark text-white-50 py-5 px-sm-3 px-lg-5" style="margin-top: 40px;">
+	 <!-- Pie de página -->
+    <footer  id="contacto">
+        <section class="footer-content">
+            
+
+            <!-- Información de contacto -->
+            <div class="footer-contacto">
+                <h3>Contacto</h3>
+                <div class="contact-columns">
+                    <div class="contact-item">
+    <span>📍</span> <strong>Dirección:</strong> 
+    
+</div>
+
+                    <div class="contact-item">
+                        <span>📞</span> <strong>Teléfono:</strong> 
+                    </div>
+                    <div class="contact-item">
+                        <span>📧</span> <strong>Email:</strong> e
+                    </div>
+                    <div class="contact-item">
+                        <span>🕒</span> <strong>Horario:</strong> 
+                    </div>
+                </div>
+            </div>
+	 <div class="footer-social">
+               
+            </div>
+    </div>
+    
+    <!-- Footer End -->
+
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="fa fa-angle-double-up"></i></a>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+
+
+
+
+<!-- Contact Javascript File -->
+
+<!-- Template Javascript -->
+
+<script src="assets/js/demo-readonly.js"></script>
+</body>
+</html>

@@ -1,0 +1,2096 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Registro de jardinería · Espacios Públicos</title>
+
+
+<!-- Customized Bootstrap Stylesheet -->
+    <link href="assets/css/style.css" rel="stylesheet">
+    <!-- Estilos generales -->
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- ========================================
+         ESTILOS DEL REGISTRO DE JARDINERÍA
+    ======================================== -->
+
+    <style>
+
+        /* VARIABLES GENERALES */
+
+        :root {
+            --verde: #176b3a;
+            --verde2: #eaf4ed;
+            --tinta: #243329;
+            --muted: #718078;
+            --borde: #e0e8e2;
+        }
+
+        body {
+            background: #f5f7f5;
+            color: var(--tinta);
+            font-family: Arial, sans-serif;
+        }
+
+
+        /* NAVEGACIÓN */
+
+        .topnav {
+            background: white;
+            padding: 12px 20px;
+            box-shadow: 0 2px 8px #0001;
+        }
+
+        .topnav a {
+            color: var(--verde);
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+
+        /* CONTENEDOR PRINCIPAL */
+
+        .ep-wrap {
+            max-width: 1200px;
+            margin: 32px auto;
+            padding: 0 20px;
+        }
+
+        .head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .head h1 {
+            color: var(--verde);
+            margin: 0;
+        }
+
+        .sub {
+            color: #68776d;
+            margin: 8px 0 22px;
+        }
+
+
+        /* BOTONES */
+
+        .btn {
+            border: 0;
+            border-radius: 7px;
+            background: var(--verde);
+            color: #fff;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn.alt {
+            background: #e5eee7;
+            color: #205b37;
+        }
+
+        .btn.red {
+            background: #a93636;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .upload-btn {
+            margin-top: 9px;
+        }
+
+
+        /* ESTADÍSTICAS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin: 20px 0;
+        }
+
+        .stat {
+            background: #fff;
+            border: 1px solid var(--borde);
+            border-radius: 10px;
+            padding: 17px;
+        }
+
+        .stat strong {
+            font-size: 27px;
+            color: var(--verde);
+            display: block;
+        }
+
+        .stat span {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+
+        /* FILTROS */
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 18px 0;
+        }
+
+        .filters input,
+        .filters select {
+            padding: 10px;
+            border: 1px solid #cbd7ce;
+            border-radius: 7px;
+            font: inherit;
+            background: white;
+        }
+
+
+        /* TARJETAS */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fill,
+                minmax(270px, 1fr)
+            );
+            gap: 17px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--borde);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 12px #102c1710;
+        }
+
+        .cover {
+            height: 155px;
+            background: #e6eee8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64806c;
+            font-size: 44px;
+            overflow: hidden;
+        }
+
+        .cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .body {
+            padding: 16px;
+        }
+
+        .body h3 {
+            margin: 0 0 7px;
+            color: #245c39;
+        }
+
+        .meta {
+            font-size: 13px;
+            color: var(--muted);
+            margin: 5px 0;
+        }
+
+        .body p {
+            color: #536259;
+            min-height: 42px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--verde2);
+            color: #28613b;
+            border-radius: 20px;
+            padding: 4px 9px;
+            font-size: 12px;
+        }
+
+
+        /* ESTADO VACÍO */
+
+        .empty {
+            padding: 40px;
+            text-align: center;
+            background: white;
+            border: 1px dashed #cbd8ce;
+            border-radius: 12px;
+            color: #68776d;
+        }
+
+
+        /* VENTANAS MODALES */
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #10201699;
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-box {
+            background: white;
+            border-radius: 12px;
+            padding: 23px;
+            width: min(800px, 100%);
+            max-height: 92vh;
+            overflow: auto;
+        }
+
+        .modal-box h2 {
+            margin: 0 0 17px;
+            color: var(--verde);
+        }
+
+        .login-box {
+            max-width: 400px;
+        }
+
+
+        /* FORMULARIOS */
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            border: 1px solid #cbd7ce;
+            border-radius: 6px;
+            padding: 10px;
+            font: inherit;
+        }
+
+        .field textarea {
+            min-height: 85px;
+        }
+
+        .muted {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+
+        /* REGISTRO DE PLANTAS */
+
+        .plants {
+            border: 1px solid #e1e8e2;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .plant-row {
+            display: grid;
+            grid-template-columns: 1fr 110px 38px;
+            gap: 8px;
+            margin: 8px 0;
+        }
+
+        .plant-row input {
+            min-width: 0;
+            padding: 9px;
+            border: 1px solid #cbd7ce;
+            border-radius: 6px;
+        }
+
+        .plant-row button {
+            border: 0;
+            border-radius: 6px;
+            background: #f7e7e7;
+            color: #9b3030;
+            cursor: pointer;
+        }
+
+
+        /* ACCIONES DE FORMULARIOS */
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 17px;
+        }
+
+
+        /* DETALLE DE INTERVENCIÓN */
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .detail {
+            background: #f5f8f5;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .detail small {
+            color: var(--muted);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+
+        /* GALERÍA */
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fill,
+                minmax(130px, 1fr)
+            );
+            gap: 10px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 7px;
+        }
+
+
+        /* TABLA DE PLANTAS */
+
+        .plants-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .plants-table th,
+        .plants-table td {
+            padding: 7px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .plants-table th:first-child,
+        .plants-table td:first-child {
+            text-align: left;
+        }
+
+        .plants-table th:last-child,
+        .plants-table td:last-child {
+            text-align: center;
+        }
+
+
+        /* RESPONSIVE */
+
+        @media (max-width: 650px) {
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .grid,
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .field.full {
+                grid-column: auto;
+            }
+
+            .plant-row {
+                grid-template-columns: 1fr 80px 34px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+  
+       <!-- Navbar Start -->
+    <div class="container-fluid position-relative nav-bar p-0 width: 100%">
+	
+        <div class="container-lg position-relative p-0 px-lg-3" style="z-index: 9;">
+		
+            <nav class="navbar navbar-expand-lg bg-light navbar-light shadow-lg py-3 py-lg-0 pl-3 pl-lg-5">
+			
+                <a href="index.html" class="navbar-brand">
+                   
+                <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+				
+                    <span class="navbar-toggler-icon"></span>
+					
+                </button>
+				 <a href="index.html"><img class="w-100" src="assets/img/Logo.png" alt="Image"></a>
+                <div class="collapse navbar-collapse justify-content-between px-3" id="navbarCollapse">
+                    <div class="navbar-nav ml-auto py-0">
+                       
+                        <a href="monitoreoPalmeras.html" class="nav-item nav-link ">Sistema de Monitoreo de Palmeras</a>
+						 <a href="gestionVivero.html" class="nav-item nav-link ">Gestion de Vivero</a>
+						  <a href="jardineria.html" class="nav-item nav-link">Jardineria</a>
+                        <a href="archivoFotografico.html" class="nav-item nav-link">Archivo multimedia</a>
+
+                        
+                       
+                        <a href="resumenPalmeras.html" class="nav-item nav-link">Resumen de palmeras</a>
+                        <a href="documentos.html" class="nav-item nav-link">Biblioteca documental</a>
+                        <a href="solicitudesReclamos.html" class="nav-item nav-link">Solicitudes / Reclamos</a>
+                       
+                    </div>
+                </div>
+            </nav>
+        </div>
+		
+    </div>
+    <!-- Navbar End -->
+
+
+    <!-- ========================================
+         CONTENIDO PRINCIPAL
+    ======================================== -->
+
+    <main class="ep-wrap">
+
+        <div class="head">
+
+            <div>
+
+                <h1>Registro de jardinería</h1>
+
+                <p class="sub">
+                    Historial de intervenciones, plantaciones y mejoras
+                    de espacios verdes realizadas por la División.
+                </p>
+
+            </div>
+
+            <div class="actions">
+
+                <button class="btn" id="nuevo">
+                    ＋ Nueva intervención
+                </button>
+
+                <button class="btn alt" id="ingresar">
+                    Ingresar
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- ESTADÍSTICAS -->
+
+        <section class="stats">
+
+            <div class="stat">
+                <strong id="totalIntervenciones">—</strong>
+                <span>Intervenciones registradas</span>
+            </div>
+
+            <div class="stat">
+                <strong id="totalPlantas">—</strong>
+                <span>Plantas colocadas</span>
+            </div>
+
+            <div class="stat">
+                <strong id="totalLocalidades">—</strong>
+                <span>Localidades alcanzadas</span>
+            </div>
+
+        </section>
+
+
+        <!-- FILTROS -->
+
+        <div class="filters">
+
+            <input
+                id="buscar"
+                placeholder="Buscar por localidad, título o descripción..."
+            >
+
+            <select id="filtroMotivo">
+
+                <option value="">Todos los motivos</option>
+                <option value="solicitud">Solicitud</option>
+                <option value="iniciativa">Iniciativa de la División</option>
+                <option value="coordinacion">
+                    Coordinación con otra institución
+                </option>
+                <option value="otro">Otro</option>
+
+            </select>
+
+            <select id="filtroAnio">
+                <option value="">Todos los años</option>
+            </select>
+
+        </div>
+
+
+        <!-- LISTADO -->
+
+        <section id="lista" class="cards"></section>
+
+    </main>
+
+
+    <!-- ========================================
+         MODAL: NUEVA / EDITAR INTERVENCIÓN
+    ======================================== -->
+
+    <div class="modal" id="modalForm">
+
+        <div class="modal-box">
+
+            <h2 id="formTitulo">Nueva intervención</h2>
+
+            <form id="form">
+
+                <div class="grid">
+
+                    <label class="field">
+                        Título de la intervención *
+
+                        <input
+                            id="titulo"
+                            required
+                            maxlength="200"
+                            placeholder="Ej. Mejoras en jardines de La Coronilla"
+                        >
+                    </label>
+
+
+                    <label class="field">
+                        Fecha *
+
+                        <input
+                            id="fecha"
+                            type="date"
+                            required
+                        >
+                    </label>
+
+
+                    <label class="field">
+                        Localidad *
+
+                        <input
+                            id="localidad"
+                            required
+                            placeholder="Ej. La Coronilla"
+                        >
+                    </label>
+
+
+                    <label class="field">
+                        Ubicación / espacio
+
+                        <input
+                            id="ubicacion"
+                            placeholder="Ej. Plaza principal, escuela..."
+                        >
+                    </label>
+
+
+                    <label class="field">
+                        Motivo
+
+                        <select id="motivo">
+
+                            <option value="solicitud">
+                                Solicitud
+                            </option>
+
+                            <option value="iniciativa" selected>
+                                Iniciativa de la División
+                            </option>
+
+                            <option value="coordinacion">
+                                Coordinación con otra institución
+                            </option>
+
+                            <option value="otro">
+                                Otro
+                            </option>
+
+                        </select>
+                    </label>
+
+
+                    <label class="field">
+                        Solicitante (si corresponde)
+
+                        <input
+                            id="solicitante"
+                            placeholder="Persona, institución o área"
+                        >
+                    </label>
+
+
+                    <label class="field full">
+                        Descripción de los trabajos realizados *
+
+                        <textarea
+                            id="descripcion"
+                            required
+                            placeholder="Describí las tareas, acondicionamiento, plantación, mejoras..."
+                        ></textarea>
+                    </label>
+
+
+                    <!-- PLANTAS -->
+
+                    <div class="field full plants">
+
+                        <strong>Plantas utilizadas</strong>
+
+                        <div id="plantas"></div>
+
+                        <button
+                            type="button"
+                            class="btn alt"
+                            id="agregarPlanta"
+                        >
+                            ＋ Agregar especie
+                        </button>
+
+                    </div>
+
+
+                    <label class="field full">
+                        Observaciones
+
+                        <textarea
+                            id="observaciones"
+                            placeholder="Información adicional..."
+                        ></textarea>
+                    </label>
+
+                </div>
+
+
+                <p id="mensaje" class="muted"></p>
+
+
+                <div class="modal-actions">
+
+                    <button
+                        type="button"
+                        class="btn alt"
+                        data-cerrar="modalForm"
+                    >
+                        Cancelar
+                    </button>
+
+                    <button class="btn" id="guardar">
+                        Guardar intervención
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================================
+         MODAL: DETALLE DE INTERVENCIÓN
+    ======================================== -->
+
+    <div class="modal" id="modalDetalle">
+
+        <div class="modal-box">
+
+            <div class="head">
+
+                <h2 id="detalleTitulo">Intervención</h2>
+
+                <div class="actions">
+
+                    <button class="btn alt" id="pdf">
+                        Imprimir / Guardar PDF
+                    </button>
+
+                    <button class="btn alt" id="editar">
+                        Editar
+                    </button>
+
+                    <button class="btn red" id="eliminar">
+                        Eliminar
+                    </button>
+
+                    <button
+                        class="btn alt"
+                        data-cerrar="modalDetalle"
+                    >
+                        Cerrar
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div id="detalle"></div>
+
+            <hr>
+
+
+            <!-- CARGA DE FOTOS Y VIDEOS -->
+
+            <form id="formDetalleFotos">
+
+                <label class="field">
+
+                    Agregar imágenes o videos
+
+                    <span class="muted">
+                        JPG, PNG, WEBP, MP4, WEBM o MOV;
+                        máximo 50 MB por archivo.
+                    </span>
+
+                    <input
+                        id="detalleFotos"
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime"
+                        multiple
+                    >
+
+                </label>
+
+                <button class="btn upload-btn">
+                    Cargar archivos
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================================
+         MODAL: INICIO DE SESIÓN
+    ======================================== -->
+
+    <div class="modal" id="modalLogin">
+
+        <div class="modal-box login-box">
+
+            <h2>Ingreso</h2>
+
+            <form id="formLogin">
+
+                <label class="field">
+                    Usuario
+                    <input id="usuario" required>
+                </label>
+
+                <label class="field">
+                    Contraseña
+                    <input
+                        id="clave"
+                        type="password"
+                        required
+                    >
+                </label>
+
+                <p id="loginMsg" class="muted"></p>
+
+                <div class="modal-actions">
+
+                    <button
+                        type="button"
+                        class="btn alt"
+                        data-cerrar="modalLogin"
+                    >
+                        Cancelar
+                    </button>
+
+                    <button class="btn">
+                        Ingresar
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================================
+         JAVASCRIPT
+    ======================================== -->
+
+    <script>
+
+        /* ========================================
+           1. VARIABLES Y CONFIGURACIÓN
+        ======================================== */
+
+        const $ = id => document.getElementById(id);
+
+        let datos = [];
+        let actual = null;
+        let editando = null;
+
+        const token = () => localStorage.getItem('token');
+
+
+        /* ========================================
+           2. FUNCIONES AUXILIARES
+        ======================================== */
+
+        // Escapar caracteres HTML.
+        function esc(v) {
+
+            return String(v ?? '').replace(
+                /[&<>"']/g,
+                c => ({
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    '"': '&quot;',
+                    "'": '&#39;'
+                }[c])
+            );
+
+        }
+
+
+        // Convertir fecha a formato legible.
+        function fechaLegible(v) {
+
+            return v
+                ? new Date(v + 'T12:00:00').toLocaleDateString('es-UY')
+                : 'Sin fecha';
+
+        }
+
+
+        // Mostrar ventana modal.
+        function abrir(id) {
+            $(id).style.display = 'flex';
+        }
+
+
+        // Cerrar ventana modal.
+        function cerrar(id) {
+            $(id).style.display = 'none';
+        }
+
+
+        // Etiquetas de motivos.
+        function etiqueta(m) {
+
+            return ({
+                solicitud: 'Solicitud',
+                iniciativa: 'Iniciativa de la División',
+                coordinacion: 'Coordinación institucional',
+                otro: 'Otro'
+            })[m] || m || 'Intervención';
+
+        }
+
+
+        // Fecha actual.
+        function fechaActual() {
+
+            const ahora = new Date();
+
+            return new Date(
+                ahora.getTime() - ahora.getTimezoneOffset() * 60000
+            ).toISOString().slice(0, 10);
+
+        }
+
+
+        /* ========================================
+           3. VENTANAS MODALES
+        ======================================== */
+
+        // Cerrar mediante botones.
+        document.querySelectorAll('[data-cerrar]').forEach(b => {
+
+            b.onclick = () => cerrar(b.dataset.cerrar);
+
+        });
+
+
+        // Cerrar al hacer clic fuera.
+        document.querySelectorAll('.modal').forEach(m => {
+
+            m.addEventListener('click', e => {
+
+                if (e.target === m) {
+                    cerrar(m.id);
+                }
+
+            });
+
+        });
+
+
+        // Cerrar con Escape.
+        window.addEventListener('keydown', e => {
+
+            if (e.key === 'Escape') {
+
+                document.querySelectorAll('.modal').forEach(m => {
+                    cerrar(m.id);
+                });
+
+            }
+
+        });
+
+
+        /* ========================================
+           4. COMUNICACIÓN CON LA API
+        ======================================== */
+
+        async function api(url, opt = {}) {
+
+            const h = {
+                ...(opt.headers || {})
+            };
+
+            if (opt.auth) {
+
+                if (!token()) {
+                    throw Error('Iniciá sesión para realizar esta acción.');
+                }
+
+                h.Authorization = 'Bearer ' + token();
+
+            }
+
+            if (opt.body && !(opt.body instanceof FormData)) {
+                h['Content-Type'] = 'application/json';
+            }
+
+            const r = await fetch(url, {
+                ...opt,
+                headers: h
+            });
+
+            const d = await r.json().catch(() => ({}));
+
+            if (!r.ok) {
+                throw Error(d.error || 'Error de conexión');
+            }
+
+            return d;
+
+        }
+
+
+        /* ========================================
+           5. CARGAR INTERVENCIONES Y ESTADÍSTICAS
+        ======================================== */
+
+        async function cargar() {
+
+            try {
+
+                const [registros, resumen] = await Promise.all([
+
+                    api('/jardineria/intervenciones'),
+
+                    api('/jardineria/resumen')
+
+                ]);
+
+                datos = registros;
+
+
+                // Estadísticas.
+                $('totalIntervenciones').textContent =
+                    resumen.intervenciones;
+
+                $('totalPlantas').textContent =
+                    resumen.plantas;
+
+                $('totalLocalidades').textContent =
+                    resumen.localidades;
+
+
+                // Años disponibles.
+                const anios = [
+
+                    ...new Set(
+
+                        datos
+                            .map(d => d.fecha?.slice(0, 4))
+                            .filter(Boolean)
+
+                    )
+
+                ].sort().reverse();
+
+
+                $('filtroAnio').innerHTML = `
+
+                    <option value="">Todos los años</option>
+
+                    ${anios.map(a => `
+                        <option value="${esc(a)}">${esc(a)}</option>
+                    `).join('')}
+
+                `;
+
+
+                render();
+
+            } catch (e) {
+
+                $('lista').innerHTML = `
+
+                    <div class="empty">
+                        No se pudo cargar el registro:
+                        ${esc(e.message)}
+                    </div>
+
+                `;
+
+            }
+
+        }
+
+
+        /* ========================================
+           6. BÚSQUEDA Y FILTROS
+        ======================================== */
+
+        function render() {
+
+            const q = $('buscar').value.toLocaleLowerCase('es');
+
+            const m = $('filtroMotivo').value;
+
+            const a = $('filtroAnio').value;
+
+
+            const arr = datos.filter(d => {
+
+                const texto = `
+
+                    ${d.titulo || ''}
+                    ${d.localidad || ''}
+                    ${d.ubicacion || ''}
+                    ${d.descripcion || ''}
+
+                `.toLocaleLowerCase('es');
+
+
+                return (
+
+                    (!q || texto.includes(q)) &&
+
+                    (!m || d.motivo === m) &&
+
+                    (!a || d.fecha?.startsWith(a))
+
+                );
+
+            });
+
+
+            // Construir tarjetas.
+            $('lista').innerHTML = arr.length
+
+                ? arr.map(d => `
+
+                    <article class="card">
+
+                        <div class="cover">
+                            ✿
+                        </div>
+
+                        <div class="body">
+
+                            <span class="tag">
+                                ${esc(etiqueta(d.motivo))}
+                            </span>
+
+                            <h3>
+                                ${esc(d.titulo)}
+                            </h3>
+
+                            <div class="meta">
+                                ${fechaLegible(d.fecha)}
+                                · ${esc(d.localidad)}
+                            </div>
+
+                            <p>
+                                ${esc((d.descripcion || '').slice(0, 150))}
+                                ${(d.descripcion || '').length > 150 ? '…' : ''}
+                            </p>
+
+                            <div class="meta">
+                                🌱 ${Number(d.total_plantas) || 0} plantas
+                                ·
+                                📷 ${Number(d.cantidad_fotos) || 0} fotos
+                            </div>
+
+                            <button
+                                class="btn"
+                                data-abrir="${d.id}"
+                            >
+                                Ver ficha
+                            </button>
+
+                        </div>
+
+                    </article>
+
+                `).join('')
+
+                : `
+
+                    <div class="empty">
+                        No hay intervenciones que coincidan con la búsqueda.
+                    </div>
+
+                `;
+
+
+            // Eventos de las tarjetas.
+            document.querySelectorAll('[data-abrir]').forEach(b => {
+
+                b.onclick = () => ver(+b.dataset.abrir);
+
+            });
+
+        }
+
+
+        // Eventos de filtros.
+        $('buscar').oninput = render;
+
+        $('filtroMotivo').onchange = render;
+
+        $('filtroAnio').onchange = render;
+
+
+        /* ========================================
+           7. REGISTRO DE PLANTAS
+        ======================================== */
+
+        function agregarFila(especie = '', cantidad = '') {
+
+            const row = document.createElement('div');
+
+            row.className = 'plant-row';
+
+            row.innerHTML = `
+
+                <input
+                    class="especie"
+                    placeholder="Nombre de la especie"
+                    value="${esc(especie)}"
+                >
+
+                <input
+                    class="cantidad"
+                    type="number"
+                    min="0"
+                    step="1"
+                    placeholder="Cantidad"
+                    value="${esc(cantidad)}"
+                >
+
+                <button type="button" title="Quitar">
+                    ×
+                </button>
+
+            `;
+
+
+            row.querySelector('button').onclick = () => {
+                row.remove();
+            };
+
+
+            $('plantas').append(row);
+
+        }
+
+
+        $('agregarPlanta').onclick = () => agregarFila();
+
+
+        /* ========================================
+           8. LIMPIAR FORMULARIO
+        ======================================== */
+
+        function limpiar() {
+
+            $('form').reset();
+
+            $('plantas').innerHTML = '';
+
+            agregarFila();
+
+            $('fecha').value = fechaActual();
+
+            $('mensaje').textContent = '';
+
+        }
+
+
+        /* ========================================
+           9. NUEVA INTERVENCIÓN
+        ======================================== */
+
+        $('nuevo').onclick = () => {
+
+            if (!token()) {
+                return abrir('modalLogin');
+            }
+
+            editando = null;
+
+            limpiar();
+
+            $('formTitulo').textContent = 'Nueva intervención';
+
+            abrir('modalForm');
+
+        };
+
+
+        /* ========================================
+           10. CARGAR DATOS PARA EDICIÓN
+        ======================================== */
+
+        function rellenar(d) {
+
+            $('titulo').value = d.titulo;
+
+            $('fecha').value = d.fecha;
+
+            $('localidad').value = d.localidad;
+
+            $('ubicacion').value = d.ubicacion || '';
+
+            $('motivo').value = d.motivo || 'iniciativa';
+
+            $('solicitante').value = d.solicitante || '';
+
+            $('descripcion').value = d.descripcion;
+
+            $('observaciones').value = d.observaciones || '';
+
+
+            $('plantas').innerHTML = '';
+
+
+            (d.plantas || []).forEach(p => {
+
+                agregarFila(p.especie, p.cantidad);
+
+            });
+
+
+            if (!d.plantas?.length) {
+                agregarFila();
+            }
+
+        }
+
+
+        /* ========================================
+           11. GUARDAR / ACTUALIZAR INTERVENCIÓN
+        ======================================== */
+
+        $('form').onsubmit = async e => {
+
+            e.preventDefault();
+
+
+            const plantas = [
+
+                ...document.querySelectorAll('.plant-row')
+
+            ].map(r => ({
+
+                especie: r.querySelector('.especie').value.trim(),
+
+                cantidad: Number(
+                    r.querySelector('.cantidad').value || 0
+                )
+
+            })).filter(p => p.especie);
+
+
+            const body = {
+
+                titulo: $('titulo').value,
+
+                fecha: $('fecha').value,
+
+                localidad: $('localidad').value,
+
+                ubicacion: $('ubicacion').value,
+
+                motivo: $('motivo').value,
+
+                solicitante: $('solicitante').value,
+
+                descripcion: $('descripcion').value,
+
+                observaciones: $('observaciones').value,
+
+                plantas
+
+            };
+
+
+            try {
+
+                const d = await api(
+
+                    editando
+                        ? '/jardineria/intervenciones/' + editando
+                        : '/jardineria/intervenciones',
+
+                    {
+
+                        method: editando ? 'PUT' : 'POST',
+
+                        auth: true,
+
+                        body: JSON.stringify(body)
+
+                    }
+
+                );
+
+
+                const id = d.id || editando;
+
+
+                cerrar('modalForm');
+
+                await cargar();
+
+                editando = null;
+
+                await ver(id);
+
+                limpiar();
+
+            } catch (err) {
+
+                $('mensaje').textContent = err.message;
+
+            }
+
+        };
+
+
+        /* ========================================
+           12. VER DETALLE DE INTERVENCIÓN
+        ======================================== */
+
+        async function ver(id) {
+
+            try {
+
+                actual = await api(
+                    '/jardineria/intervenciones/' + id
+                );
+
+
+                $('detalleTitulo').textContent = actual.titulo;
+
+
+                const plantas = actual.plantas || [];
+
+                const fotos = actual.fotografias || [];
+
+
+                $('detalle').innerHTML = `
+
+                    <div class="detail-grid">
+
+                        <div class="detail">
+                            <small>Fecha</small>
+                            <strong>${fechaLegible(actual.fecha)}</strong>
+                        </div>
+
+                        <div class="detail">
+                            <small>Localidad</small>
+                            <strong>${esc(actual.localidad)}</strong>
+                        </div>
+
+                        <div class="detail">
+                            <small>Ubicación</small>
+                            <strong>${esc(actual.ubicacion || 'No especificada')}</strong>
+                        </div>
+
+                        <div class="detail">
+                            <small>Motivo</small>
+                            <strong>${esc(etiqueta(actual.motivo))}</strong>
+                        </div>
+
+                        <div class="detail">
+                            <small>Solicitante</small>
+                            <strong>${esc(actual.solicitante || 'No especificado')}</strong>
+                        </div>
+
+                        <div class="detail">
+                            <small>Registrado por</small>
+                            <strong>${esc(actual.creado_por || '')}</strong>
+                        </div>
+
+                    </div>
+
+
+                    <h3>Trabajos realizados</h3>
+
+                    <p>${esc(actual.descripcion)}</p>
+
+
+                    <h3>Plantas utilizadas</h3>
+
+                    ${plantas.length ? `
+
+                        <table class="plants-table">
+
+                            <tr>
+                                <th>Especie</th>
+                                <th>Cantidad</th>
+                            </tr>
+
+                            ${plantas.map(p => `
+
+                                <tr>
+                                    <td>${esc(p.especie)}</td>
+                                    <td>${Number(p.cantidad) || 0}</td>
+                                </tr>
+
+                            `).join('')}
+
+                            <tr>
+                                <th>Total</th>
+                                <th>
+                                    ${plantas.reduce(
+                                        (n, p) => n + Number(p.cantidad),
+                                        0
+                                    )}
+                                </th>
+                            </tr>
+
+                        </table>
+
+                    ` : '<p class="muted">Sin plantas registradas.</p>'}
+
+
+                    <h3>Observaciones</h3>
+
+                    <p>
+                        ${esc(actual.observaciones || 'Sin observaciones')}
+                    </p>
+
+
+                    <h3>Fotografías</h3>
+
+                    <div class="gallery">
+
+                        ${fotos.map(f =>
+
+                            f.mime_type?.startsWith('video/')
+
+                                ? `
+
+                                    <video
+                                        src="${esc(f.url)}"
+                                        controls
+                                        preload="metadata"
+                                        style="width:100%;max-height:240px"
+                                    ></video>
+
+                                `
+
+                                : `
+
+                                    <a
+                                        href="${esc(f.url)}"
+                                        target="_blank"
+                                        rel="noopener"
+                                    >
+
+                                        <img
+                                            src="${esc(f.url)}"
+                                            alt="${esc(f.nombre_original)}"
+                                        >
+
+                                    </a>
+
+                                `
+
+                        ).join('') || '<p class="muted">Sin fotografías.</p>'}
+
+                    </div>
+
+                `;
+
+
+                const autenticado = !!token();
+
+                $('editar').style.display = autenticado ? '' : 'none';
+
+                $('eliminar').style.display = autenticado ? '' : 'none';
+
+                $('formDetalleFotos').style.display =
+                    autenticado ? '' : 'none';
+
+
+                abrir('modalDetalle');
+
+            } catch (e) {
+
+                alert(e.message);
+
+            }
+
+        }
+
+
+        /* ========================================
+           13. EDITAR INTERVENCIÓN
+        ======================================== */
+
+        $('editar').onclick = () => {
+
+            editando = actual.id;
+
+            rellenar(actual);
+
+            $('formTitulo').textContent = 'Editar intervención';
+
+            cerrar('modalDetalle');
+
+            abrir('modalForm');
+
+        };
+
+
+        /* ========================================
+           14. ELIMINAR INTERVENCIÓN
+        ======================================== */
+
+        $('eliminar').onclick = async () => {
+
+            if (!confirm('¿Eliminar esta intervención y sus fotografías?')) {
+                return;
+            }
+
+            try {
+
+                await api(
+                    '/jardineria/intervenciones/' + actual.id,
+                    {
+                        method: 'DELETE',
+                        auth: true
+                    }
+                );
+
+                cerrar('modalDetalle');
+
+                actual = null;
+
+                await cargar();
+
+            } catch (e) {
+
+                alert(e.message);
+
+            }
+
+        };
+
+
+        /* ========================================
+           15. CARGAR FOTOGRAFÍAS Y VIDEOS
+        ======================================== */
+
+        $('formDetalleFotos').onsubmit = async e => {
+
+            e.preventDefault();
+
+            const fs = $('detalleFotos').files;
+
+            if (!fs.length) {
+                return;
+            }
+
+
+            const fd = new FormData();
+
+            Array.from(fs).forEach(f => {
+                fd.append('fotografias', f);
+            });
+
+
+            try {
+
+                await api(
+                    '/jardineria/intervenciones/' + actual.id + '/fotografias',
+                    {
+                        method: 'POST',
+                        auth: true,
+                        body: fd
+                    }
+                );
+
+
+                $('detalleFotos').value = '';
+
+                await ver(actual.id);
+
+                await cargar();
+
+            } catch (err) {
+
+                alert(err.message);
+
+            }
+
+        };
+
+
+        /* ========================================
+           16. GENERAR FICHA PARA IMPRIMIR / PDF
+        ======================================== */
+
+        $('pdf').onclick = () => {
+
+            if (!actual) {
+                return;
+            }
+
+
+            const d = actual;
+
+            const plantas = d.plantas || [];
+
+            const fotos = d.fotografias || [];
+
+
+            const w = window.open('', '_blank');
+
+
+            if (!w) {
+
+                return alert(
+                    'Permití las ventanas emergentes para generar la ficha.'
+                );
+
+            }
+
+
+            w.document.write(`
+
+                <!DOCTYPE html>
+
+                <html lang="es">
+
+                <head>
+
+                    <meta charset="UTF-8">
+
+                    <title>Ficha - ${esc(d.titulo)}</title>
+
+                    <style>
+
+                        body {
+                            font-family: Arial, sans-serif;
+                            color: #243329;
+                            margin: 35px;
+                        }
+
+                        h1 {
+                            color: #176b3a;
+                            border-bottom: 3px solid #176b3a;
+                            padding-bottom: 12px;
+                        }
+
+                        h2 {
+                            color: #176b3a;
+                            font-size: 17px;
+                            margin-top: 24px;
+                        }
+
+                        .meta {
+                            color: #64736a;
+                        }
+
+                        .datos {
+                            display: grid;
+                            grid-template-columns: 1fr 1fr;
+                            gap: 10px;
+                        }
+
+                        .dato {
+                            background: #f2f6f2;
+                            padding: 10px;
+                            border-radius: 5px;
+                        }
+
+                        .dato small {
+                            display: block;
+                            color: #718078;
+                            margin-bottom: 5px;
+                        }
+
+                        table {
+                            width: 100%;
+                            border-collapse: collapse;
+                        }
+
+                        td,
+                        th {
+                            padding: 8px;
+                            border-bottom: 1px solid #ddd;
+                            text-align: left;
+                        }
+
+                        .fotos {
+                            display: flex;
+                            flex-wrap: wrap;
+                            gap: 10px;
+                        }
+
+                        .fotos img {
+                            width: 180px;
+                            height: 130px;
+                            object-fit: cover;
+                        }
+
+                        @media print {
+                            button {
+                                display: none;
+                            }
+                        }
+
+                    </style>
+
+                </head>
+
+                <body>
+
+                    <h1>
+                        División de Espacios Públicos
+                        <br>
+                        <small>
+                            Registro de intervenciones de jardinería
+                        </small>
+                    </h1>
+
+
+                    <h2>${esc(d.titulo)}</h2>
+
+                    <p class="meta">
+                        Ficha de intervención · ${fechaLegible(d.fecha)}
+                    </p>
+
+
+                    <div class="datos">
+
+                        <div class="dato">
+                            <small>Localidad</small>
+                            ${esc(d.localidad)}
+                        </div>
+
+                        <div class="dato">
+                            <small>Ubicación</small>
+                            ${esc(d.ubicacion || 'No especificada')}
+                        </div>
+
+                        <div class="dato">
+                            <small>Motivo</small>
+                            ${esc(etiqueta(d.motivo))}
+                        </div>
+
+                        <div class="dato">
+                            <small>Solicitante</small>
+                            ${esc(d.solicitante || 'No especificado')}
+                        </div>
+
+                    </div>
+
+
+                    <h2>Trabajos realizados</h2>
+
+                    <p>${esc(d.descripcion)}</p>
+
+
+                    <h2>Plantas utilizadas</h2>
+
+                    <table>
+
+                        <tr>
+                            <th>Especie</th>
+                            <th>Cantidad</th>
+                        </tr>
+
+                        ${plantas.map(p => `
+
+                            <tr>
+                                <td>${esc(p.especie)}</td>
+                                <td>${Number(p.cantidad) || 0}</td>
+                            </tr>
+
+                        `).join('')}
+
+                        <tr>
+                            <th>Total</th>
+                            <th>
+                                ${plantas.reduce(
+                                    (n, p) => n + Number(p.cantidad),
+                                    0
+                                )}
+                            </th>
+                        </tr>
+
+                    </table>
+
+
+                    <h2>Observaciones</h2>
+
+                    <p>
+                        ${esc(d.observaciones || 'Sin observaciones')}
+                    </p>
+
+
+                    ${fotos.length ? `
+
+                        <h2>Registro fotográfico</h2>
+
+                        <div class="fotos">
+
+                            ${fotos.map(f => `
+
+                                <img src="${esc(
+                                    new URL(f.url, location.origin).href
+                                )}">
+
+                            `).join('')}
+
+                        </div>
+
+                    ` : ''}
+
+
+                    <p class="meta" style="margin-top:35px">
+                        División de Espacios Públicos
+                        · Intendencia Departamental de Rocha
+                    </p>
+
+
+                    <script>
+
+                        window.onload = () => {
+                            setTimeout(() => window.print(), 500);
+                        };
+
+                    <\/script>
+
+                </body>
+
+                </html>
+
+            `);
+
+
+            w.document.close();
+
+        };
+
+
+        /* ========================================
+           17. INICIO Y CIERRE DE SESIÓN
+        ======================================== */
+
+        $('ingresar').onclick = () => {
+
+            if (token()) {
+
+                localStorage.removeItem('token');
+
+                $('ingresar').textContent = 'Ingresar';
+
+                cargar();
+
+            } else {
+
+                $('loginMsg').textContent = '';
+
+                $('formLogin').reset();
+
+                abrir('modalLogin');
+
+            }
+
+        };
+
+
+        /* ========================================
+           18. FORMULARIO DE LOGIN
+        ======================================== */
+
+        $('formLogin').onsubmit = async e => {
+
+            e.preventDefault();
+
+            try {
+
+                const d = await api('/login', {
+
+                    method: 'POST',
+
+                    body: JSON.stringify({
+
+                        username: $('usuario').value,
+
+                        password: $('clave').value
+
+                    })
+
+                });
+
+
+                localStorage.setItem('token', d.token);
+
+                cerrar('modalLogin');
+
+                $('ingresar').textContent = 'Cerrar sesión';
+
+                await cargar();
+
+            } catch (err) {
+
+                $('loginMsg').textContent = err.message;
+
+            }
+
+        };
+
+
+        /* ========================================
+           19. INICIALIZAR SISTEMA
+        ======================================== */
+
+        async function iniciar() {
+
+            $('ingresar').textContent = token()
+                ? 'Cerrar sesión'
+                : 'Ingresar';
+
+            await cargar();
+
+        }
+
+
+        // Ejecutar al cargar la página.
+        iniciar();
+
+    </script>
+	
+	
+    <!-- Footer Start -->
+    <div class="container-fluid bg-dark text-white-50 py-5 px-sm-3 px-lg-5" style="margin-top: 40px;">
+	 <!-- Pie de página -->
+    <footer  id="contacto">
+        <section class="footer-content">
+            
+
+            <!-- Información de contacto -->
+            <div class="footer-contacto">
+                <h3>Contacto</h3>
+                <div class="contact-columns">
+                    <div class="contact-item">
+    <span>📍</span> <strong>Dirección:</strong> 
+    
+</div>
+
+                    <div class="contact-item">
+                        <span>📞</span> <strong>Teléfono:</strong> 
+                    </div>
+                    <div class="contact-item">
+                        <span>📧</span> <strong>Email:</strong> e
+                    </div>
+                    <div class="contact-item">
+                        <span>🕒</span> <strong>Horario:</strong> 
+                    </div>
+                </div>
+            </div>
+	 <div class="footer-social">
+               
+            </div>
+    </div>
+    
+    <!-- Footer End -->
+
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="fa fa-angle-double-up"></i></a>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+
+
+
+
+<!-- Contact Javascript File -->
+
+<!-- Template Javascript -->
+
+<script src="assets/js/demo-readonly.js"></script>
+</body>
+
+</html>

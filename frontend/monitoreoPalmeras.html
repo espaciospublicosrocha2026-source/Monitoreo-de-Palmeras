@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <title>Espacios Públicos · Intendencia Departamental de Rocha</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Free HTML Templates" name="keywords">
+    <meta content="Free HTML Templates" name="description">
+
+   
+    <!-- Libraries Stylesheet -->
+
+<!-- Customized Bootstrap Stylesheet -->
+    <link href="assets/css/style.css" rel="stylesheet">
+	 <!-- Fuentes -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Estilos de Leaflet -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.css"
+    >
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.Default.css"
+    >
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css"
+    >
+
+    <!-- Estilos principales -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="icon" href="data:,">
+
+    <style>
+        /* =========================================================
+           1. VARIABLES Y ESTILOS GENERALES
+           ========================================================= */
+
+        :root {
+            --forest-950: #12382d;
+            --forest-900: #174b3a;
+            --forest-800: #1e6349;
+            --forest-700: #287653;
+            --forest-100: #e7f2eb;
+
+            --ink: #182b23;
+            --muted: #52675b;
+            --line: #dce7df;
+            --page: #f4f7f4;
+
+            --shadow: 0 8px 24px rgba(22, 48, 37, 0.07);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100%;
+            margin: 0;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            overflow-y: auto;
+
+            background: var(--page);
+           
+
+            font-family: "DM Sans", sans-serif;
+            font-size: 15px;
+
+            -webkit-font-smoothing: antialiased;
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+
+
+        /* =========================================================
+           2. ENCABEZADO PRINCIPAL
+           ========================================================= */
+
+        .header-app {
+            position: relative !important;
+            z-index: 1000;
+
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+
+            flex: 0 0 auto;
+            gap: 24px !important;
+
+            min-height: 124px !important;
+            width: 100%;
+            margin: 0 !important;
+            padding: 20px clamp(20px, 3vw, 44px) !important;
+
+            background: #007bff !important;
+            border: 0 !important;
+            border-bottom: 3px solid #dcebe1 !important;
+
+            box-shadow: none !important;
+        }
+
+        .header-left {
+            display: flex !important;
+            align-items: center !important;
+
+            flex: 1 1 auto !important;
+            min-width: 0 !important;
+            gap: 20px !important;
+        }
+
+        .header-left > a {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+
+            flex: 0 0 100px !important;
+
+            width: 100px !important;
+            height: 76px !important;
+            padding: 5px !important;
+
+            overflow: visible !important;
+
+            border: 0 !important;
+            border-radius: 0 !important;
+
+            background: transparent !important;
+        }
+
+        .logo-rocha {
+            display: block;
+
+            width: 100% !important;
+            height: 100% !important;
+
+            object-fit: contain !important;
+        }
+
+        .titulo-app {
+            min-width: 0 !important;
+            padding-left: 22px !important;
+			 background: #ffffff !important;
+
+            border-left: 1px solid #dce7df !important;
+        }
+
+        .titulo-app h1 {
+            margin: 0 !important;
+
+            color: #12382d !important;
+
+            font-family: Manrope, sans-serif !important;
+            font-size: clamp(27px, 2.2vw, 36px) !important;
+            font-weight: 800 !important;
+            line-height: 1.18 !important;
+            letter-spacing: -0.8px !important;
+
+            text-shadow: none !important;
+        }
+
+        .titulo-app h2 {
+            margin: 8px 0 0 !important;
+
+            color: #52675b !important;
+
+            font-size: 15px !important;
+            font-weight: 500 !important;
+            line-height: 1.45 !important;
+            text-shadow: none !important;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            flex: 0 0 auto !important;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .link-resumen {
+            display: inline-flex;
+            align-items: center;
+
+            min-height: 42px;
+            padding: 0 15px;
+
+            border: 1px solid #d7e4db;
+            border-radius: 10px;
+
+            background: #f7faf8;
+            color: #205642;
+
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .link-resumen:hover {
+            background: #eaf3ed;
+        }
+
+        #btn-login,
+        #logout-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            min-height: 46px !important;
+            padding: 0 22px !important;
+
+            border: 1px solid #1e6349 !important;
+            border-radius: 10px !important;
+
+            background: #1e6349 !important;
+            color: #fff !important;
+
+            font-size: 14px !important;
+            font-weight: 700 !important;
+
+            cursor: pointer;
+            box-shadow: none !important;
+        }
+
+        #logout-btn {
+            position: fixed !important;
+            z-index: 1200;
+
+            top: 32px !important;
+            right: clamp(20px, 3vw, 44px) !important;
+        }
+
+
+        /* =========================================================
+           3. FILTROS DEL MAPA
+           ========================================================= */
+
+        #filtros {
+            position: relative;
+            z-index: 500;
+
+            display: flex !important;
+            align-items: center;
+            flex-wrap: wrap;
+
+            gap: 10px 12px !important;
+
+            flex: 0 0 auto;
+            width: auto !important;
+
+            margin: 18px clamp(14px, 2vw, 28px) 14px !important;
+            padding: 16px 20px !important;
+
+            border: 1px solid #dce7df !important;
+            border-radius: 14px !important;
+
+            background: #fff !important;
+            box-shadow: 0 3px 12px rgba(22, 48, 37, 0.035) !important;
+        }
+
+        #filtros::before {
+            content: "FILTRAR MAPA";
+
+            align-self: center;
+
+            margin-right: 10px;
+
+            color: #287653;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+
+            white-space: nowrap;
+        }
+
+        #filtros label {
+            margin: 0 0 0 3px !important;
+
+            color: #344b3e !important;
+            font-size: 13px !important;
+            font-weight: 700 !important;
+
+            white-space: nowrap;
+            text-shadow: none !important;
+        }
+
+        #filtros select {
+            min-width: 135px !important;
+            max-width: 210px !important;
+            height: 42px !important;
+
+            padding: 0 32px 0 12px !important;
+
+            border: 1px solid #cfded3 !important;
+            border-radius: 9px !important;
+
+            outline: none;
+
+            background: #f8fbf8 !important;
+            color: #20392c !important;
+
+            font-size: 13px !important;
+            font-weight: 600 !important;
+
+            cursor: pointer;
+            box-shadow: none !important;
+        }
+
+        #filtros select:focus {
+            outline: 2px solid #a9cdb7 !important;
+            outline-offset: 1px !important;
+            box-shadow: none !important;
+        }
+
+
+        /* =========================================================
+           4. MAPA Y CONTROLES DE LEAFLET
+           ========================================================= */
+
+        #map {
+            position: relative !important;
+            z-index: 1;
+
+            flex: 0 0 auto;
+
+            width: auto !important;
+            min-height: 430px !important;
+            height: min(62vh, 740px) !important;
+
+            margin: 0 clamp(10px, 1.2vw, 18px) 18px !important;
+            overflow: hidden;
+
+            border: 1px solid #d5e1d8 !important;
+            border-radius: 16px !important;
+
+            background: #e6ece6;
+
+            box-shadow: 0 5px 18px rgba(22, 48, 37, 0.07) !important;
+
+            isolation: isolate;
+        }
+
+        .leaflet-container {
+            width: 100%;
+            height: 100%;
+
+            background: #e8eee8;
+            font-family: "DM Sans", sans-serif;
+        }
+
+        .leaflet-control-zoom {
+            overflow: hidden;
+
+            border: 1px solid #dce6de !important;
+            border-radius: 11px !important;
+
+            box-shadow: 0 4px 15px rgba(22, 48, 37, 0.12) !important;
+        }
+
+        .leaflet-control-zoom a {
+            width: 35px !important;
+            height: 35px !important;
+            line-height: 35px !important;
+
+            border: 0 !important;
+
+            background: #fff !important;
+            color: var(--forest-900) !important;
+
+            font-size: 20px !important;
+        }
+
+        .leaflet-control-zoom a:hover {
+            background: #f3f7f3 !important;
+        }
+
+        .leaflet-bar a + a {
+            border-top: 1px solid var(--line) !important;
+        }
+
+        .leaflet-control-attribution {
+            padding: 3px 7px !important;
+
+            border-radius: 7px 0 0 0;
+
+            background: rgba(255, 255, 255, 0.88) !important;
+            color: #627168 !important;
+
+            font-size: 10px !important;
+            backdrop-filter: blur(8px);
+        }
+
+        .leaflet-control-attribution a {
+            color: var(--forest-700) !important;
+        }
+
+        .marker-cluster-small,
+        .marker-cluster-medium,
+        .marker-cluster-large {
+            background-color: rgba(45, 107, 80, 0.19) !important;
+        }
+
+        .marker-cluster-small div,
+        .marker-cluster-medium div,
+        .marker-cluster-large div {
+            background-color: #286448 !important;
+            color: #fff !important;
+
+            font-family: Manrope, sans-serif;
+            font-weight: 800;
+
+            box-shadow: 0 2px 7px rgba(16, 44, 37, 0.18);
+        }
+
+
+        /* =========================================================
+           5. VENTANA DE INICIO DE SESIÓN
+           ========================================================= */
+
+        .modal,
+        .confirmar {
+            z-index: 3000;
+            padding: 20px;
+
+            background: rgba(13, 31, 24, 0.52) !important;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content,
+        .confirmar-box {
+            border: 1px solid rgba(255, 255, 255, 0.7) !important;
+            border-radius: 20px !important;
+
+            background: #fff !important;
+
+            box-shadow: 0 24px 70px rgba(9, 30, 20, 0.24) !important;
+        }
+
+        .modal-content {
+            width: min(100%, 420px) !important;
+            padding: 30px !important;
+        }
+
+        #login-form h3 {
+            margin: 0 0 22px !important;
+
+            color: var(--forest-950) !important;
+
+            font-family: Manrope, sans-serif;
+            font-size: 24px !important;
+            font-weight: 800;
+            letter-spacing: -0.6px;
+        }
+
+        #login-form input {
+            display: block;
+
+            width: 100%;
+            min-height: 46px;
+
+            margin: 0 0 12px !important;
+            padding: 0 14px !important;
+
+            border: 1px solid #dfe7e1 !important;
+            border-radius: 10px !important;
+
+            outline: none;
+
+            background: #f8faf8 !important;
+            color: var(--ink);
+
+            font-size: 14px;
+        }
+
+        #login-form input:focus {
+            border-color: var(--forest-700) !important;
+            box-shadow: 0 0 0 3px rgba(45, 107, 80, 0.12);
+        }
+
+        #login-form button[type="submit"] {
+            width: 100%;
+            min-height: 46px;
+
+            margin-top: 5px;
+
+            border: 0 !important;
+            border-radius: 10px !important;
+
+            background: var(--forest-800) !important;
+            color: #fff !important;
+
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        #login-form button[type="submit"]:hover {
+            background: var(--forest-950) !important;
+        }
+
+        .cerrar {
+            top: 15px !important;
+            right: 18px !important;
+
+            color: #748178 !important;
+            font-size: 28px !important;
+
+            cursor: pointer;
+        }
+
+        #login-mensaje {
+            font-size: 13px;
+        }
+
+
+        /* =========================================================
+           6. CONFIRMACIÓN DE ELIMINACIÓN
+           ========================================================= */
+
+        .confirmar-box {
+            width: min(100%, 400px);
+            padding: 26px !important;
+        }
+
+        .confirmar-box p {
+            color: var(--ink);
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .confirmar-acciones {
+            display: flex;
+            justify-content: flex-end;
+            gap: 9px;
+        }
+
+        .confirmar-acciones button {
+            min-height: 39px;
+            padding: 0 15px;
+
+            border: 1px solid var(--line);
+            border-radius: 9px;
+
+            background: #f7f9f7;
+            color: var(--ink);
+
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        #aceptar-eliminar {
+            border-color: #b83232 !important;
+            background: #b83232 !important;
+            color: #fff !important;
+        }
+
+
+        /* =========================================================
+           7. SECCIÓN DE DOCUMENTACIÓN DEL PICUDO ROJO
+           ========================================================= */
+
+        .picudo-section {
+            margin: 0 clamp(14px, 2vw, 28px) 26px !important;
+            padding: 24px !important;
+
+            border: 1px solid #dce7df !important;
+            border-radius: 16px !important;
+
+            background: #fff !important;
+
+            box-shadow: 0 3px 12px rgba(22, 48, 37, 0.035) !important;
+        }
+
+        .picudo-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 16px;
+            flex-wrap: wrap;
+
+            margin-bottom: 14px;
+        }
+
+        .picudo-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .picudo-icon {
+            display: grid;
+            place-items: center;
+
+            width: 48px !important;
+            height: 48px !important;
+
+            border-radius: 12px !important;
+
+            background: #e7f2eb !important;
+            color: #1e6349 !important;
+
+            font-size: 23px;
+        }
+
+        .picudo-title h2 {
+            margin: 0;
+
+            color: #12382d !important;
+
+            font-family: Manrope, sans-serif;
+            font-size: 25px !important;
+            font-weight: 800;
+
+            line-height: 1.2;
+            letter-spacing: -0.4px;
+        }
+
+        .picudo-title p {
+            margin: 6px 0 0;
+
+            color: #52675b !important;
+            font-size: 15px !important;
+            line-height: 1.5;
+        }
+
+        .picudo-btn,
+        .picudo-secondary,
+        .picudo-danger {
+            min-height: 44px !important;
+            padding: 0 17px !important;
+
+            border-radius: 10px !important;
+
+            font-size: 14px !important;
+            font-weight: 700;
+
+            cursor: pointer;
+        }
+
+        .picudo-btn {
+            border: 1px solid #1e6349 !important;
+
+            background: #1e6349 !important;
+            color: #fff !important;
+        }
+
+        .picudo-btn:hover {
+            background: var(--forest-950) !important;
+        }
+
+        .picudo-secondary {
+            border: 1px solid #dce5de;
+
+            background: #f7faf7;
+            color: var(--forest-900);
+        }
+
+        .picudo-danger {
+            border: 1px solid #f0cccc;
+            background: #fff5f5;
+            color: #a22b2b;
+        }
+
+        .picudo-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 12px;
+            flex-wrap: wrap;
+
+            margin: 12px 0;
+        }
+
+        .picudo-toolbar input {
+            flex: 1 1 230px;
+            max-width: 420px;
+
+            min-height: 43px;
+            padding: 0 12px;
+
+            border: 1px solid #cfded3 !important;
+            border-radius: 9px;
+
+            background: #fbfcfb !important;
+            color: var(--ink);
+
+            font-size: 14px !important;
+        }
+
+        .picudo-list {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(min(100%, 280px), 1fr)
+            );
+
+            gap: 12px;
+        }
+
+        .picudo-card {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+
+            padding: 16px;
+
+            border: 1px solid #dce7df !important;
+            border-radius: 12px !important;
+
+            background: #fcfdfc !important;
+        }
+
+        .picudo-card h3 {
+            margin: 0;
+
+            color: #12382d !important;
+            font-size: 16px !important;
+            line-height: 1.4;
+        }
+
+        .picudo-meta {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+
+            color: #52675b !important;
+            font-size: 12px !important;
+        }
+
+        .picudo-tag {
+            padding: 4px 8px;
+
+            border-radius: 99px;
+
+            background: #e7f2eb !important;
+            color: #1e6349 !important;
+
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .picudo-excerpt {
+            display: -webkit-box;
+
+            margin: 0;
+
+            overflow: hidden;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+
+            color: #344b3e !important;
+            font-size: 14px !important;
+            line-height: 1.6 !important;
+
+            white-space: pre-line;
+        }
+
+        .picudo-card-actions {
+            display: flex;
+            gap: 8px;
+
+            margin-top: auto;
+            padding-top: 5px;
+        }
+
+        .picudo-empty {
+            grid-column: 1 / -1;
+
+            padding: 28px 15px;
+
+            border: 1px dashed #cddbd0;
+            border-radius: 12px;
+
+            color: var(--muted);
+            text-align: center;
+            font-size: 13px;
+        }
+
+
+        /* =========================================================
+           8. MODALES DE DOCUMENTACIÓN
+           ========================================================= */
+
+        .picudo-modal {
+            display: none;
+
+            position: fixed;
+            z-index: 4000;
+            inset: 0;
+
+            align-items: center;
+            justify-content: center;
+
+            padding: 18px;
+
+            background: rgba(13, 31, 24, 0.55);
+            backdrop-filter: blur(5px);
+        }
+
+        .picudo-dialog {
+            width: min(100%, 700px);
+            max-height: 90vh;
+
+            overflow: auto;
+            padding: 25px;
+
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-radius: 18px;
+
+            background: #fff;
+
+            box-shadow: 0 24px 70px rgba(9, 30, 20, 0.24);
+        }
+
+        .picudo-dialog-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .picudo-dialog h2 {
+            margin: 0;
+
+            color: var(--forest-950);
+
+            font-family: Manrope, sans-serif;
+            font-size: 22px;
+        }
+.picudo-form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 13px;
+        }
+
+        .picudo-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .picudo-field.full {
+            grid-column: 1 / -1;
+        }
+
+        .picudo-field label {
+            color: #53635a;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .picudo-field input,
+        .picudo-field select,
+        .picudo-field textarea {
+            width: 100%;
+            min-height: 42px;
+
+            padding: 10px 12px;
+
+            border: 1px solid #dfe7e1;
+            border-radius: 9px;
+
+            background: #fbfcfb;
+            color: var(--ink);
+
+            font: inherit;
+            font-size: 13px;
+        }
+
+        .picudo-field textarea {
+            min-height: 180px;
+            resize: vertical;
+            line-height: 1.55;
+        }
+
+        .picudo-dialog-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 9px;
+            flex-wrap: wrap;
+
+            margin-top: 17px;
+        }
+
+        .picudo-status {
+            min-height: 20px;
+
+            color: #a22b2b;
+            font-size: 12px;
+        }
+
+        .picudo-detail {
+            color: #39483f;
+            font-size: 14px;
+            line-height: 1.75;
+
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+
+        /* =========================================================
+           9. PANEL DE ÁREAS DE INTERÉS Y CÍRCULOS
+           ========================================================= */
+
+        #panelCirculos {
+            position: relative;
+            z-index: 2;
+
+            display: block !important;
+
+            margin: 0 clamp(14px, 2vw, 28px) 22px;
+            padding: 18px;
+
+            border: 1px solid #dbe5dd;
+            border-radius: 16px;
+
+            background: #fff;
+            box-shadow: 0 5px 18px rgba(22, 48, 37, 0.055);
+        }
+
+        .circulos-cabecera {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+
+            gap: 15px;
+            margin-bottom: 16px;
+        }
+
+        .circulos-cabecera h3 {
+            margin: 0 0 5px;
+
+            color: var(--forest-900);
+            font-family: Manrope, sans-serif;
+            font-size: 21px !important;
+        }
+
+        .circulos-cabecera p {
+            margin: 0;
+
+            color: #65776c;
+            font-size: 13px;
+        }
+
+        .circulos-chip {
+            padding: 6px 10px;
+
+            border-radius: 99px;
+
+            background: #edf5ef;
+            color: #28654b;
+
+            font-size: 11px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .circulos-form {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            flex-wrap: wrap;
+        }
+
+        .circulos-form label {
+            color: #40594a;
+            font-size: 12px !important;
+            font-weight: 700;
+        }
+
+        .circulos-form input[type="text"] {
+            width: 210px;
+            min-height: 40px;
+            padding: 8px 11px;
+
+            border: 1px solid #d7e3da;
+            border-radius: 9px;
+
+            background: #fff;
+            color: #233a2d;
+        }
+
+        .circulos-form input[type="number"] {
+            width: 125px;
+            min-height: 40px;
+        }
+
+        .circulos-form input[type="color"] {
+            width: 44px;
+            min-height: 40px;
+            padding: 4px;
+        }
+
+        .circulos-form button {
+            min-height: 40px;
+            padding: 0 16px;
+
+            border: 0 !important;
+            border-radius: 9px;
+
+            background: #205642 !important;
+            color: #fff;
+
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .estado-circulos {
+            margin: 12px 0;
+
+            color: #65776c;
+            font-size: 12px;
+        }
+
+        .lista-circulos {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(260px, 1fr)
+            );
+
+            gap: 8px;
+        }
+
+        .circulo-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 12px;
+            padding: 11px 12px;
+
+            border: 1px solid #e1e9e3;
+            border-radius: 10px;
+
+            background: #fbfdfb;
+        }
+
+        .circulo-item > div:first-child {
+            min-width: 0;
+        }
+
+        .circulo-item strong {
+            display: block;
+
+            color: #243c2e;
+            font-size: 13px;
+        }
+
+        .circulo-item small {
+            display: block;
+
+            margin-top: 4px;
+
+            color: #6d7d72;
+            font-size: 11px;
+        }
+
+        .circulo-color {
+            display: inline-block;
+
+            width: 9px;
+            height: 9px;
+            margin-right: 7px;
+
+            border-radius: 50%;
+        }
+
+        .circulo-acciones {
+            display: flex;
+            flex-shrink: 0;
+            gap: 6px;
+        }
+
+        .circulo-acciones button {
+            padding: 6px 9px;
+
+            border-radius: 7px;
+
+            font-size: 11px;
+            font-weight: 700;
+
+            cursor: pointer;
+        }
+
+        .btn-circulo-ver {
+            border: 1px solid #d7e6dc;
+            background: #edf5ef;
+            color: #205642;
+        }
+
+        .btn-circulo-borrar {
+            border: 1px solid #f0d7d3;
+            background: #fff4f2;
+            color: #a33e34;
+        }
+
+        .circulo-acciones button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .circulos-vacio {
+            margin: 0;
+            padding: 10px 0;
+
+            color: #77877c;
+            font-size: 13px;
+        }
+
+
+        /* =========================================================
+           10. ADAPTACIÓN A TABLET
+           ========================================================= */
+
+        @media (max-width: 900px) {
+            .header-app {
+                min-height: 108px !important;
+                padding: 16px 18px !important;
+                gap: 16px !important;
+            }
+
+            .header-left {
+                gap: 14px !important;
+            }
+
+            .header-left > a {
+                width: 78px !important;
+                height: 64px !important;
+                flex-basis: 78px !important;
+            }
+
+            .titulo-app {
+                padding-left: 16px !important;
+            }
+
+            .titulo-app h1 {
+                font-size: clamp(23px, 3.2vw, 30px) !important;
+            }
+
+            .titulo-app h2 {
+                font-size: 13px !important;
+            }
+
+            #btn-login {
+                min-height: 44px !important;
+                padding: 0 16px !important;
+                font-size: 14px !important;
+            }
+
+            #logout-btn {
+                top: 23px !important;
+                right: 20px !important;
+            }
+
+            #filtros {
+                margin: 12px 12px !important;
+                padding: 14px !important;
+            }
+
+            #map {
+                min-height: 400px !important;
+            }
+        }
+
+
+        /* =========================================================
+           11. ADAPTACIÓN A MÓVILES
+           ========================================================= */
+
+        @media (max-width: 560px) {
+            .header-app {
+                align-items: flex-start !important;
+
+                min-height: 0 !important;
+                padding: 15px 12px !important;
+                gap: 8px !important;
+            }
+
+            .header-left {
+                align-items: center !important;
+                gap: 10px !important;
+            }
+
+            .header-left > a {
+                width: 52px !important;
+                height: 48px !important;
+                flex-basis: 52px !important;
+                padding: 0 !important;
+            }
+
+            .titulo-app {
+                padding-left: 10px !important;
+                border-left: 1px solid #dce7df !important;
+            }
+
+            .titulo-app h1 {
+                max-width: none !important;
+
+                font-size: 19px !important;
+                line-height: 1.2 !important;
+                letter-spacing: -0.35px !important;
+            }
+
+            .titulo-app h2 {
+                max-width: none !important;
+                margin-top: 5px !important;
+
+                font-size: 11px !important;
+                line-height: 1.4 !important;
+            }
+
+            .header-right {
+                padding-top: 2px !important;
+                gap: 6px;
+            }
+
+            #btn-login {
+                min-height: 36px !important;
+                padding: 0 10px !important;
+                font-size: 12px !important;
+                white-space: nowrap;
+            }
+
+            #logout-btn {
+                top: 12px !important;
+                right: 12px !important;
+
+                min-height: 36px !important;
+                padding: 0 10px !important;
+                font-size: 12px !important;
+            }
+
+            .link-resumen {
+                min-height: 34px;
+                padding: 0 8px;
+                font-size: 11px;
+            }
+
+            #filtros {
+                display: grid !important;
+                grid-template-columns: minmax(76px, 0.55fr) minmax(0, 1fr) !important;
+
+                gap: 7px 9px !important;
+                margin: 9px 8px 10px !important;
+                padding: 12px !important;
+            }
+
+            #filtros::before {
+                grid-column: 1 / -1 !important;
+                font-size: 10px !important;
+            }
+
+            #filtros label {
+                font-size: 12px !important;
+            }
+
+            #filtros select {
+                width: 100% !important;
+                min-width: 0 !important;
+                max-width: none !important;
+
+                height: 39px !important;
+                font-size: 12px !important;
+            }
+
+            #map {
+                min-height: 360px !important;
+                height: 58vh !important;
+
+                margin: 0 8px 12px !important;
+                border-radius: 12px !important;
+            }
+
+            .picudo-section {
+                margin: 0 8px 16px !important;
+                padding: 15px !important;
+            }
+
+            .picudo-head {
+                align-items: center !important;
+            }
+
+            .picudo-title h2 {
+                font-size: 21px !important;
+            }
+
+            .picudo-title p {
+                font-size: 13px !important;
+            }
+
+            .picudo-icon {
+                width: 42px !important;
+                height: 42px !important;
+            }
+
+            .picudo-btn {
+                width: auto !important;
+            }
+
+            .picudo-dialog {
+                padding: 18px;
+            }
+
+            .picudo-form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .picudo-field.full {
+                grid-column: auto;
+            }
+
+            #panelCirculos {
+                margin: 0 8px 14px;
+                padding: 13px;
+                gap: 8px;
+            }
+
+            .circulos-cabecera {
+                display: block;
+            }
+
+            .circulos-chip {
+                display: inline-block;
+                margin-top: 9px;
+            }
+
+            .circulos-form {
+                align-items: stretch;
+            }
+
+            .circulos-form label {
+                width: calc(38% - 5px);
+                align-self: center;
+            }
+
+            .circulos-form input[type="text"],
+            .circulos-form input[type="number"] {
+                width: calc(62% - 5px);
+            }
+
+            .circulos-form input[type="color"] {
+                width: 62%;
+            }
+
+            .circulos-form button {
+                width: 100%;
+            }
+
+            .lista-circulos {
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+        /* =========================================================
+           12. PANTALLAS BAJAS
+           ========================================================= */
+
+        @media (max-height: 600px) and (min-width: 561px) {
+            .header-app {
+                min-height: 66px;
+                padding-top: 8px !important;
+                padding-bottom: 8px !important;
+            }
+
+            .header-left > a {
+                width: 43px;
+                height: 43px;
+            }
+
+            #filtros {
+                margin-top: 8px !important;
+                margin-bottom: 8px !important;
+                padding: 8px 12px !important;
+            }
+
+            #map {
+                margin-bottom: 8px !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+       <!-- Navbar Start -->
+    <div class="container-fluid position-relative nav-bar p-0 width: 100%">
+	
+        <div class="container-lg position-relative p-0 px-lg-3" style="z-index: 9;">
+		
+            <nav class="navbar navbar-expand-lg bg-light navbar-light shadow-lg py-3 py-lg-0 pl-3 pl-lg-5">
+			
+                <a href="index.html" class="navbar-brand">
+                   
+                <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+				
+                    <span class="navbar-toggler-icon"></span>
+					
+                </button>
+				 <a href="index.html"><img class="w-100" src="assets/img/Logo.png" alt="Image"></a>
+                <div class="collapse navbar-collapse justify-content-between px-3" id="navbarCollapse">
+                    <div class="navbar-nav ml-auto py-0">
+                       
+                        <a href="monitoreoPalmeras.html" class="nav-item nav-link ">Sistema de Monitoreo de Palmeras</a>
+						 <a href="gestionVivero.html" class="nav-item nav-link ">Gestion de Vivero</a>
+						  <a href="jardineria.html" class="nav-item nav-link">Jardineria</a>
+                        <a href="archivoFotografico.html" class="nav-item nav-link">Archivo multimedia</a>
+
+                        
+                       
+                        <a href="resumenPalmeras.html" class="nav-item nav-link">Resumen de palmeras</a>
+                        <a href="documentos.html" class="nav-item nav-link">Biblioteca documental</a>
+                        <a href="solicitudesReclamos.html" class="nav-item nav-link">Solicitudes / Reclamos</a>
+                       
+                    </div>
+                </div>
+            </nav>
+        </div>
+		
+    </div>
+    <!-- Navbar End -->
+</br>
+
+
+
+
+    <!-- =========================================================
+         MODAL DE INICIO DE SESIÓN
+         ========================================================= -->
+
+    <div id="auth-modal" class="modal">
+        <div class="modal-content">
+            <span id="cerrar-login" class="cerrar" aria-label="Cerrar">
+                &times;
+            </span>
+
+            <form id="login-form">
+                <h3>Ingreso al sistema</h3>
+
+                <input
+                    type="text"
+                    id="usuario"
+                    name="usuario"
+                    placeholder="Usuario"
+                    autocomplete="username"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Contraseña"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit">Ingresar</button>
+
+                <p id="login-mensaje" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+    </div>
+
+    <button
+        id="logout-btn"
+        type="button"
+        style="display: none;"
+    >
+        Cerrar sesión
+    </button>
+
+
+    <!-- =========================================================
+         CONFIRMACIÓN DE ELIMINACIÓN DE PALMERA
+         ========================================================= -->
+
+    <div id="confirmar-eliminar" class="confirmar">
+        <div class="confirmar-box">
+            <p>¿Eliminar esta palmera?</p>
+
+            <div class="confirmar-acciones">
+                <button id="cancelar-eliminar" type="button">
+                    Cancelar
+                </button>
+
+                <button id="aceptar-eliminar" type="button">
+                    Eliminar
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- =========================================================
+         FILTROS
+         ========================================================= -->
+
+    <section id="filtros" aria-label="Filtros del mapa">
+
+        <label for="filtro-estado">Estado</label>
+        <select id="filtro-estado">
+            <option value="todos">Todos los estados</option>
+            <option value="sana">Sana</option>
+            <option value="afectada">Afectada</option>
+            <option value="muerta">Muerta</option>
+            <option value="tratamiento">Tratamiento</option>
+            <option value="revision">Revisión</option>
+        </select>
+
+        <label for="filtro-privacidad">Privacidad</label>
+        <select id="filtro-privacidad">
+            <option value="todas">Todas</option>
+            <option value="publica">Pública</option>
+            <option value="privada">Privada</option>
+        </select>
+
+        <label for="filtro-especie">Especie</label>
+        <select id="filtro-especie">
+            <option value="todas">Todas las especies</option>
+            <option value="Butia">Butia</option>
+            <option value="Syagrus (Pindó)">Syagrus (Pindó)</option>
+            <option value="Phoenix">Phoenix</option>
+            <option value="Washingtonia">Washingtonia</option>
+        </select>
+
+        <label for="filtro-gestion">Gestión</label>
+        <select id="filtro-gestion">
+            <option value="todas">Todas las gestiones</option>
+            <option value="ninguno">Ninguno</option>
+            <option value="cortafuego">Cortafuego</option>
+            <option value="intercambio">Intercambio</option>
+            <option value="pago">Tratamiento pago</option>
+        </select>
+
+    </section>
+
+
+    <!-- =========================================================
+         MAPA
+         ========================================================= -->
+
+    <div
+        id="map"
+        aria-label="Mapa de monitoreo de palmeras"
+    ></div>
+
+
+    <!-- =========================================================
+         DOCUMENTACIÓN DEL PICUDO ROJO
+         ========================================================= -->
+
+    <section class="picudo-section" aria-labelledby="picudo-heading" hidden>
+
+        <div class="picudo-head">
+            <div class="picudo-title">
+                <div class="picudo-icon" aria-hidden="true">✿</div>
+
+                <div>
+                    <h2 id="picudo-heading">Picudo rojo</h2>
+                    <p>
+                        Registro y consulta de actuaciones de prevención
+                        y seguimiento.
+                    </p>
+                </div>
+            </div>
+
+            <button
+                id="picudo-nuevo"
+                class="picudo-btn"
+                type="button"
+            >
+                ＋ Nuevo documento
+            </button>
+        </div>
+
+        <div class="picudo-toolbar">
+            <input
+                id="picudo-buscar"
+                type="search"
+                placeholder="Buscar por título, lugar o descripción…"
+                aria-label="Buscar documentos"
+            >
+
+            <span id="picudo-contador" class="picudo-meta">
+                Cargando documentos…
+            </span>
+        </div>
+
+        <div
+            id="picudo-lista"
+            class="picudo-list"
+            aria-live="polite"
+        >
+            <div class="picudo-empty">
+                Cargando documentación…
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         MODAL PARA CREAR O EDITAR DOCUMENTOS
+         ========================================================= -->
+
+    <div
+        id="picudo-modal"
+        class="picudo-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="picudo-modal-titulo"
+    >
+        <div class="picudo-dialog">
+
+            <div class="picudo-dialog-head">
+                <h2 id="picudo-modal-titulo">Nuevo documento</h2>
+
+
+            </div>
+
+            <form id="picudo-form">
+
+                <div class="picudo-form-grid">
+
+                    <div class="picudo-field full">
+                        <label for="picudo-titulo">Título *</label>
+                        <input
+                            id="picudo-titulo"
+                            maxlength="180"
+                            required
+                            placeholder="Ej.: Recorrido de inspección en zona norte"
+                        >
+                    </div>
+
+                    <div class="picudo-field">
+                        <label for="picudo-fecha">Fecha de la actuación *</label>
+                        <input
+                            id="picudo-fecha"
+                            type="date"
+                            required
+                        >
+                    </div>
+
+                    <div class="picudo-field">
+                        <label for="picudo-tipo">Tipo de actuación</label>
+                        <select id="picudo-tipo">
+                            <option value="recorrido">
+                                Recorrido / inspección
+                            </option>
+                            <option value="aplicacion">
+                                Aplicación de atracticidas
+                            </option>
+                            <option value="tratamiento">
+                                Tratamiento
+                            </option>
+                            <option value="reunion">
+                                Reunión / coordinación
+                            </option>
+                            <option value="monitoreo">
+                                Monitoreo / trampeo
+                            </option>
+                            <option value="comunicacion">
+                                Comunicación / capacitación
+                            </option>
+                            <option value="otra">
+                                Otra actuación
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="picudo-field full">
+                        <label for="picudo-lugar">Lugar o zona</label>
+                        <input
+                            id="picudo-lugar"
+                            maxlength="240"
+                            placeholder="Ej.: Ruta 9, predio de la caminera"
+                        >
+                    </div>
+
+                    <div class="picudo-field full">
+                        <label for="picudo-fotografias">Imágenes y videos (opcional)</label>
+                        <input
+                            id="picudo-fotografias"
+                            type="file"
+                            accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime"
+                            multiple
+                        >
+                        <small class="picudo-help">Podés seleccionar hasta 10 archivos por carga. JPG, PNG, WEBP, MP4, WEBM o MOV; máximo 50 MB por archivo y 12 por documento.</small>
+                        <div id="picudo-fotos-preview" class="picudo-fotos-grid" aria-live="polite"></div>
+                    </div>
+
+                    <div class="picudo-field full">
+                        <label for="picudo-descripcion">
+                            Descripción de lo realizado *
+                        </label>
+
+                        <textarea
+                            id="picudo-descripcion"
+                            required
+                            placeholder="Detallá las tareas realizadas, participantes, resultados, observaciones y próximos pasos…"
+                        ></textarea>
+                    </div>
+
+                </div>
+
+                <p
+                    id="picudo-mensaje"
+                    class="picudo-status"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+                <div class="picudo-dialog-actions">
+                    <button
+                        type="button"
+                        id="picudo-cancelar"
+                        class="picudo-secondary"
+                    >
+                        Cancelar
+                    </button>
+
+                    <button
+                        type="submit"
+                        id="picudo-guardar"
+                        class="picudo-btn"
+                    >
+                        Guardar documento
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+
+    <!-- =========================================================
+         MODAL PARA CONSULTAR UN DOCUMENTO
+         ========================================================= -->
+
+    <div
+        id="picudo-ver-modal"
+        class="picudo-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="picudo-ver-titulo"
+    >
+        <div class="picudo-dialog">
+
+            <div class="picudo-dialog-head">
+                <h2 id="picudo-ver-titulo">Documento</h2>
+
+
+            </div>
+
+            <div id="picudo-ver-meta" class="picudo-meta"></div>
+
+            <p id="picudo-ver-lugar" class="picudo-meta"></p>
+
+            <div
+                id="picudo-ver-descripcion"
+                class="picudo-detail"
+            ></div>
+
+            <section class="picudo-galeria-wrap" aria-label="Fotografías del documento">
+                <h3>Fotografías</h3>
+                <div id="picudo-ver-fotografias" class="picudo-fotos-grid">
+                    <p class="picudo-meta">Este documento todavía no tiene fotografías.</p>
+                </div>
+            </section>
+
+            <div
+                id="picudo-ver-autor"
+                class="picudo-meta"
+                style="margin-top: 18px;"
+            ></div>
+
+            <div class="picudo-dialog-actions">
+                <button
+                    type="button"
+                    id="picudo-ver-editar"
+                    class="picudo-secondary"
+                >
+                    Editar
+                </button>
+
+                <button
+                    type="button"
+                    id="picudo-ver-eliminar"
+                    class="picudo-danger"
+                >
+                    Eliminar
+                </button>
+
+                <button
+                    type="button"
+                    id="picudo-ver-listo"
+                    class="picudo-btn"
+                >
+                    Cerrar
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+
+  
+
+
+    <!-- =========================================================
+         LIBRERÍAS Y SCRIPTS DE LA APLICACIÓN
+         ========================================================= -->
+
+   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
+
+<script type="module" src="assets/js/auth.js"></script>
+<script type="module" src="assets/js/map.js"></script>
+<script type="module" src="assets/js/circulos.js"></script>
+<script type="module" src="assets/js/picudo-documentacion.js"></script>
+   <!-- Footer Start -->
+    <div class="container-fluid bg-dark text-white-50 py-5 px-sm-3 px-lg-5" style="margin-top: 40px;">
+	 <!-- Pie de página -->
+    <footer  id="contacto">
+        <section class="footer-content">
+            
+
+            <!-- Información de contacto -->
+            <div class="footer-contacto">
+                <h3>Contacto</h3>
+                <div class="contact-columns">
+                    <div class="contact-item">
+    <span>📍</span> <strong>Dirección:</strong> 
+    
+</div>
+
+                    <div class="contact-item">
+                        <span>📞</span> <strong>Teléfono:</strong> 
+                    </div>
+                    <div class="contact-item">
+                        <span>📧</span> <strong>Email:</strong> e
+                    </div>
+                    <div class="contact-item">
+                        <span>🕒</span> <strong>Horario:</strong> 
+                    </div>
+                </div>
+            </div>
+	 <div class="footer-social">
+               
+            </div>
+    </div>
+    
+    <!-- Footer End -->
+
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="fa fa-angle-double-up"></i></a>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+
+
+
+<script src="assets/js/demo-readonly.js"></script>
+</body>
+
+</html>
