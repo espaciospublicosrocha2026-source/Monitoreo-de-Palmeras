@@ -1,4 +1,3 @@
-@@ -0,0 +1,46 @@
 # Arquitectura de acceso
 
 ## Espacios
